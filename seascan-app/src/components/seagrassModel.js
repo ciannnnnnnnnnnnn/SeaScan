@@ -30,8 +30,18 @@ import { backendEnabled, identifyOnServer } from "../lib/backend";
 const SPECIES_DIR = "/models/seascan_tfjs_f16";
 const GATE_DIR = "/models/gate_tfjs_f16";
 
+/**
+ * Training version of the deployed models. Raise it whenever a model is
+ * replaced: it is added to every model file's address, so browsers that kept
+ * the old files (Vercel lets them cache /models for 7 days) download the new
+ * ones instead of mixing old and new files.
+ */
+const MODELS_RELEASE = "v5";
+
 /** Deployed species model (folder and training version), recorded with each logged result. */
-export const MODEL_VERSION = `${SPECIES_DIR.split("/").pop()} v5`;
+export const MODEL_VERSION = `${SPECIES_DIR.split("/").pop()} ${MODELS_RELEASE}`;
+
+const versioned = (url) => `${url}?v=${MODELS_RELEASE}`;
 
 // Fallbacks, used only if app_settings.json cannot be read. Order = class_names.json.
 const SPECIES_DEFAULTS = {
@@ -116,7 +126,7 @@ async function loadModel(dir, defaults) {
 
   let settings = defaults;
   try {
-    const res = await fetch(`${dir}/app_settings.json`);
+    const res = await fetch(versioned(`${dir}/app_settings.json`));
     if (res.ok) {
       const j = await res.json();
       settings = {
@@ -127,7 +137,9 @@ async function loadModel(dir, defaults) {
     }
   } catch { /* keep the defaults */ }
 
-  const model = await tf.loadGraphModel(`${dir}/model.json`);
+  const model = await tf.loadGraphModel(versioned(`${dir}/model.json`), {
+    weightUrlConverter: async (file) => versioned(`${dir}/${file}`),
+  });
 
   // Warm-up run: compiles the GPU programs so the first real photo is not slow.
   const [w, h] = settings.input_size;
