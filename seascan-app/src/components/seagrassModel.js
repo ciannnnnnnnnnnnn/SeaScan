@@ -30,8 +30,8 @@ import { backendEnabled, identifyOnServer } from "../lib/backend";
 const SPECIES_DIR = "/models/seascan_tfjs_f16";
 const GATE_DIR = "/models/gate_tfjs_f16";
 
-/** Folder name of the deployed species model, recorded with each logged result. */
-export const MODEL_VERSION = SPECIES_DIR.split("/").pop();
+/** Deployed species model (folder and training version), recorded with each logged result. */
+export const MODEL_VERSION = `${SPECIES_DIR.split("/").pop()} v5`;
 
 // Fallbacks, used only if app_settings.json cannot be read. Order = class_names.json.
 const SPECIES_DEFAULTS = {

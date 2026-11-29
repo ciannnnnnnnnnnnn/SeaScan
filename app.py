@@ -312,7 +312,7 @@ def identify():
         "confidence": None if top is None else round(top["pct"], 2),
         "gate_score": round(result["gateScore"], 2),
         "duration_ms": int(duration),
-        "model_version": "seascan_species.onnx",
+        "model_version": "seascan_species.onnx v5",
         "device": None,
         "method": "server",
     })

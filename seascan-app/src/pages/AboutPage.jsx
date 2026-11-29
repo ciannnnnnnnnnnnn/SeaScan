@@ -82,7 +82,7 @@ export default function AboutPage() {
             {[
               { value: 9, label: 'Native species', decimals: 0, suffix: '' },
               { value: 3, label: 'Survey stations', decimals: 0, suffix: '' },
-              { value: 96.9, label: 'Test accuracy', decimals: 1, suffix: '%' },
+              { value: 97.4, label: 'Test accuracy', decimals: 1, suffix: '%' },
               { value: 2026, label: 'Capstone year', decimals: 0, suffix: '' },
             ].map((stat) => (
               <div key={stat.label} className="bg-slate-900 px-5 py-6 text-center">

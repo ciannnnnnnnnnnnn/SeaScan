@@ -176,7 +176,7 @@ export default function HomePage() {
             {[
               { value: 9, suffix: '', label: 'Native species', decimals: 0 },
               { value: 3, suffix: '', label: 'Survey stations', decimals: 0 },
-              { value: 96.9, suffix: '%', label: 'Test accuracy', decimals: 1 },
+              { value: 97.4, suffix: '%', label: 'Test accuracy', decimals: 1 },
             ].map((stat) => (
               <div key={stat.label} className="px-4 py-5 bg-slate-950/40">
                 <div className="text-2xl sm:text-3xl font-bold text-teal-300 tabular-nums">
@@ -302,7 +302,7 @@ export default function HomePage() {
                   </p>
                   <div className="mt-6 flex items-end gap-2">
                     <span className="text-4xl font-semibold text-teal-300 tabular-nums">
-                      <CountUp value={96.9} decimals={1} suffix="%" />
+                      <CountUp value={97.4} decimals={1} suffix="%" />
                     </span>
                     <span className="text-xs uppercase tracking-wider text-slate-500 font-semibold pb-2">
                       test accuracy

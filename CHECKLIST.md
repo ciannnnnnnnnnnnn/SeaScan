@@ -63,7 +63,7 @@ How it was tested:
 
 | ID | Status | What was done | How to test |
 |---|---|---|---|
-| R5.1 | DONE · NEEDS DATA | "About the model" page: 96.9% overall, the ≥85% claim, pipeline, limits. Per-species table and confusion matrix wait for numbers in `src/data/modelMetrics.js` and the image `public/model/confusion_matrix.png`. The wrong "92.4% v3.2" was removed everywhere | Open /about-model |
+| R5.1 | DONE · NEEDS DATA | "About the model" page: 97.4% overall (v5), the ≥85% claim, pipeline, limits. Per-species table and confusion matrix wait for numbers in `src/data/modelMetrics.js` and the image `public/model/confusion_matrix.png`. The wrong "92.4% v3.2" was removed everywhere | Open /about-model |
 | R5.2 | DONE | Sign-up needs only email + password; nickname optional; no names shown. Admin → Test Data deletes test-account data, photos and anonymous feedback for a time window | Run a mock session, then delete it |
 
 ## Non-functional / deployment
