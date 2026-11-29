@@ -80,8 +80,8 @@ export default function Footer() {
         <div className="pt-8 mt-10 border-t border-slate-900 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-600 gap-4">
           <p>© 2026 SeaScan Project. All Rights Reserved.</p>
           <div className="flex gap-6">
-            <Link to="/help#privacy" className="hover:text-slate-400 transition-colors">Privacy</Link>
-            <Link to="/help#contact" className="hover:text-slate-400 transition-colors">Contact</Link>
+            <Link to="/help#privacy" className="inline-block py-2 hover:text-slate-400 transition-colors">Privacy</Link>
+            <Link to="/help#contact" className="inline-block py-2 hover:text-slate-400 transition-colors">Contact</Link>
           </div>
         </div>
       </div>

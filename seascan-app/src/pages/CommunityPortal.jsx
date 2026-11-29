@@ -109,7 +109,7 @@ export default function CommunityPortal() {
   // Same content for the desktop sidebar and the phone slide-in menu.
   const sidebar = (
     <>
-      <div className="p-5 border-b border-slate-800 flex items-center gap-3">
+      <div className="p-5 short:p-3 border-b border-slate-800 flex items-center gap-3">
         <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-400 to-teal-500 flex items-center justify-center text-slate-950 font-extrabold shadow-lg shadow-emerald-900/40">
           <Leaf className="w-4 h-4" />
         </div>
@@ -122,7 +122,7 @@ export default function CommunityPortal() {
         </button>
       </div>
 
-      <nav className="thin-scroll flex-1 min-h-0 overflow-y-auto p-4 space-y-1 text-xs font-semibold">
+      <nav className="thin-scroll flex-1 min-h-0 overflow-y-auto short:flex-none short:overflow-visible p-4 short:p-2 space-y-1 text-xs font-semibold">
         {navTabs.map((tab) => {
           const Icon = tab.icon;
           const isActive = !tool && activeTab === tab.id;
@@ -153,7 +153,7 @@ export default function CommunityPortal() {
         <PortalSiteLinks base="/community" activeClass="bg-emerald-600 text-white shadow-md shadow-emerald-900/30" />
       </nav>
 
-      <div className="p-4 border-t border-slate-800 space-y-2">
+      <div className="p-4 short:p-3 border-t border-slate-800 space-y-2">
         <p className="text-[11px] text-slate-500 truncate">
           Signed in as <span className="text-slate-300 font-semibold">{accountLabel(user)}</span>
         </p>
@@ -173,7 +173,7 @@ export default function CommunityPortal() {
     <div className="h-dvh flex min-w-0 w-full overflow-hidden bg-slate-950 text-slate-100 font-sans antialiased">
       {/* SIDEBAR - emerald, distinct from the three staff portals. On phones it
           becomes a slide-in menu so the work area keeps the full width. */}
-      <aside className="hidden md:flex w-64 h-full bg-slate-900 border-r border-slate-800 flex-col shrink-0">
+      <aside className="hidden md:flex w-64 h-full bg-slate-900 border-r border-slate-800 flex-col shrink-0 short:overflow-y-auto thin-scroll">
         {sidebar}
       </aside>
 
@@ -183,7 +183,7 @@ export default function CommunityPortal() {
           // Close on the backdrop, and after following a tool link inside the menu.
           onClick={(e) => { if (e.target === e.currentTarget || e.target.closest('a')) setMenuOpen(false); }}
         >
-          <aside className="drawer-in-left w-72 max-w-[85vw] h-full bg-slate-900 border-r border-slate-800 flex flex-col">
+          <aside className="drawer-in-left w-72 max-w-[85vw] h-full bg-slate-900 border-r border-slate-800 flex flex-col short:overflow-y-auto thin-scroll">
             {sidebar}
           </aside>
         </div>

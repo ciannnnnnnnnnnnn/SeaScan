@@ -64,7 +64,7 @@ export default function SpeciesProfilePage() {
       <div className="max-w-xl mx-auto px-4 py-24 text-center space-y-4">
         <h1 className="text-2xl font-bold text-white">Species not found</h1>
         <p className="text-sm text-slate-400">{error ? `The catalogue could not be loaded (${error}).` : 'This species is not in the library.'}</p>
-        <Link to="/library" className="inline-flex items-center gap-2 text-teal-300 hover:text-teal-200 text-sm font-semibold">
+        <Link to="/library" className="inline-flex items-center gap-2 py-2 text-teal-300 hover:text-teal-200 text-sm font-semibold">
           <ArrowLeft className="w-4 h-4" /> Back to the Digital Library
         </Link>
       </div>
@@ -81,7 +81,7 @@ export default function SpeciesProfilePage() {
         <div className="caustic absolute -top-28 left-1/4 w-[34rem] h-[34rem] rounded-full bg-teal-500/10 blur-3xl pointer-events-none" />
         <div className="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-5 gap-8 items-center">
           <div className="md:col-span-3 space-y-3">
-            <Link to="/library" className="inline-flex items-center gap-1.5 text-xs font-semibold text-teal-300 hover:text-teal-200">
+            <Link to="/library" className="inline-flex items-center gap-1.5 py-2 text-xs font-semibold text-teal-300 hover:text-teal-200">
               <ArrowLeft className="w-3.5 h-3.5" /> Digital Library
             </Link>
             <h1 className="text-3xl sm:text-4xl font-extrabold italic text-white tracking-tight">{sp.scientific_name}</h1>
@@ -172,7 +172,7 @@ export default function SpeciesProfilePage() {
             ) : (
               <p className="text-sm italic text-slate-600">{TO_BE_ADDED}</p>
             )}
-            <Link to="/map" className="inline-flex items-center gap-1.5 text-xs font-semibold text-teal-300 hover:text-teal-200">
+            <Link to="/map" className="inline-flex items-center gap-1.5 py-2 text-xs font-semibold text-teal-300 hover:text-teal-200">
               <Leaf className="w-3.5 h-3.5" /> Open the full distribution map
             </Link>
           </div>

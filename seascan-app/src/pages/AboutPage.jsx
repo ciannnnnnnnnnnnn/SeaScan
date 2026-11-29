@@ -1,6 +1,7 @@
 import React from 'react';
 import { Award, Waves, GraduationCap, Target } from 'lucide-react';
 import { Reveal, CountUp } from '../components/motion';
+import { useCatalog } from '../hooks/useCatalog';
 
 const pillars = [
   {
@@ -21,6 +22,7 @@ const pillars = [
 ];
 
 export default function AboutPage() {
+  const { stations } = useCatalog();
   return (
     <div className="min-h-screen bg-slate-950 text-slate-300 font-sans antialiased">
       {/* Header banner */}
@@ -81,7 +83,7 @@ export default function AboutPage() {
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-px rounded-2xl overflow-hidden border border-slate-800 bg-slate-800">
             {[
               { value: 9, label: 'Native species', decimals: 0, suffix: '' },
-              { value: 3, label: 'Survey stations', decimals: 0, suffix: '' },
+              { value: stations.length, label: 'Survey stations', decimals: 0, suffix: '' }, // same count as the map
               { value: 97.4, label: 'Test accuracy', decimals: 1, suffix: '%' },
               { value: 2026, label: 'Capstone year', decimals: 0, suffix: '' },
             ].map((stat) => (

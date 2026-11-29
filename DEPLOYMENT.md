@@ -51,6 +51,8 @@
       (read the note at the top of the file before running it)
    16. `supabase/migrations/20261120000400_species_sources_apa.sql`: writes the species sources as
       an APA reference list (run it again after re-running file 9)
+   17. `supabase/migrations/20261129000100_sighting_photo_required.sql`: new sightings must
+      include a photo (older sightings without one stay as they are)
 
    Running a file twice is safe. If you ever re-run an earlier file, run file 8 again afterwards
    (it upgrades the rules that the earlier files define). File 9 **overwrites** the species and

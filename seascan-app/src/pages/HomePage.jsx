@@ -107,11 +107,14 @@ function SpeciesSlideshow() {
       </div>
 
       <div className="flex items-center justify-between gap-3">
-        <div className="flex flex-wrap gap-1.5" role="group" aria-label="Choose a species">
+        {/* Small dots, but each button is a 24 x 32 px tap area around its dot. */}
+        <div className="flex flex-wrap -mx-0.5" role="group" aria-label="Choose a species">
           {slides.map((sp, i) => (
             <button key={sp.id} type="button" onClick={() => setIndex(i)}
               aria-label={sp.scientific_name} aria-current={i === index ? 'true' : undefined}
-              className={`h-2 rounded-full transition-all duration-300 ${i === index ? 'w-6 bg-teal-400' : 'w-2 bg-slate-700 hover:bg-slate-500'}`} />
+              className="group h-8 min-w-6 px-0.5 flex items-center justify-center">
+              <span className={`block h-2 rounded-full transition-all duration-300 ${i === index ? 'w-6 bg-teal-400' : 'w-2 bg-slate-700 group-hover:bg-slate-500'}`} />
+            </button>
           ))}
         </div>
         <button type="button" onClick={() => setPaused((p) => !p)}
@@ -126,6 +129,7 @@ function SpeciesSlideshow() {
 
 export default function HomePage() {
   const { openAuthModal } = useAuth();
+  const { stations } = useCatalog();
 
   return (
     <div className="bg-slate-950 font-sans text-slate-300 antialiased selection:bg-teal-500 selection:text-slate-950">
@@ -175,7 +179,7 @@ export default function HomePage() {
           <Reveal delay={320} className="mt-14 grid grid-cols-3 gap-px max-w-2xl mx-auto rounded-2xl overflow-hidden border border-white/10 bg-white/5">
             {[
               { value: 9, suffix: '', label: 'Native species', decimals: 0 },
-              { value: 3, suffix: '', label: 'Survey stations', decimals: 0 },
+              { value: stations.length, suffix: '', label: 'Survey stations', decimals: 0 }, // same count as the map
               { value: 97.4, suffix: '%', label: 'Test accuracy', decimals: 1 },
             ].map((stat) => (
               <div key={stat.label} className="px-4 py-5 bg-slate-950/40">
@@ -193,7 +197,7 @@ export default function HomePage() {
         <a
           href="#vision"
           aria-label="Scroll to content"
-          className="absolute bottom-7 left-1/2 -translate-x-1/2 z-10 text-teal-300/70 hover:text-teal-300 transition-colors"
+          className="absolute bottom-5 left-1/2 -translate-x-1/2 z-10 p-2.5 text-teal-300/70 hover:text-teal-300 transition-colors"
         >
           <ChevronDown className="w-6 h-6" />
         </a>
@@ -211,7 +215,7 @@ export default function HomePage() {
               <div className="relative z-10">
                 <div className="flex items-baseline justify-between mb-3">
                   <span className="text-xs font-bold text-teal-400 uppercase tracking-widest">The nine species</span>
-                  <Link to="/library" className="text-xs font-semibold text-slate-400 hover:text-teal-300">View library</Link>
+                  <Link to="/library" className="py-2 text-xs font-semibold text-slate-400 hover:text-teal-300">View library</Link>
                 </div>
                 <SpeciesSlideshow />
               </div>

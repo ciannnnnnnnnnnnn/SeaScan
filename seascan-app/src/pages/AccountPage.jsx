@@ -90,7 +90,7 @@ function ScanHistory({ user }) {
         <div className="py-12 text-center space-y-3">
           <History className="w-8 h-8 text-slate-700 mx-auto" />
           <p className="text-sm text-slate-400">No scans yet.</p>
-          <Link to="/scanner" className="inline-flex items-center gap-2 text-sm font-semibold text-teal-300 hover:text-teal-200">
+          <Link to="/scanner" className="inline-flex items-center gap-2 py-2 text-sm font-semibold text-teal-300 hover:text-teal-200">
             <Camera className="w-4 h-4" /> Identify a photo
           </Link>
         </div>

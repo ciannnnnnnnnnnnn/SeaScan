@@ -104,7 +104,7 @@ export default function AdminDashboard() {
 
 function UsersCountNote({ count, onOpen }) {
   return (
-    <button onClick={onOpen} className="text-xs text-slate-400 hover:text-teal-300 underline">
+    <button onClick={onOpen} className="py-2 text-xs text-slate-400 hover:text-teal-300 underline text-left">
       {count === null ? 'Manage users and roles' : `${count} registered account(s) - manage users and roles`}
     </button>
   );

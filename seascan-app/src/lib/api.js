@@ -196,12 +196,13 @@ export async function fetchAllSightings(status) {
 }
 
 /**
- * Save a sighting. The photo (optional) is re-encoded without metadata and
+ * Save a sighting. The photo (required) is re-encoded without metadata and
  * stored privately under the user's own folder. With sharePublicly, the
  * submitter's nickname and the photo are shown on the public map once the
  * sighting is approved.
  */
 export async function submitSighting({ userId, speciesId, latitude, longitude, locationSource, observedOn, notes, photoFile, modelConfidence, sharePublicly = false }) {
+  if (!photoFile) throw new Error('Photo is missing. Add a photo of the seagrass to submit a sighting.');
   let photoPath = null;
   if (photoFile) {
     const blob = await stripMetadata(photoFile);

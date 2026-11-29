@@ -2,7 +2,8 @@
 // One sighting form for the whole app (Scanner drawer and Community portal),
 // so validation and saving behave the same everywhere.
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { AlertCircle, CheckCircle2, Crosshair, MapPin, RefreshCw, Save, ImagePlus, WifiOff } from 'lucide-react';
+import { createPortal } from 'react-dom';
+import { AlertCircle, CheckCircle2, Crosshair, MapPin, RefreshCw, Save, ImagePlus, WifiOff, X } from 'lucide-react';
 import LocationPicker from './LocationPicker';
 import { useAuth } from '../context/AuthContext';
 import { useCatalog } from '../hooks/useCatalog';
@@ -51,9 +52,12 @@ export default function SightingForm({ initialSpeciesId, photoFile, modelConfide
   const [lng, setLng] = useState(draft ? String(draft.longitude) : '');
   const [observedOn, setObservedOn] = useState(draft?.observedOn || today());
   const [notes, setNotes] = useState(draft?.notes || '');
-  const [includeScanPhoto, setIncludeScanPhoto] = useState(true);
   const [sharePublicly, setSharePublicly] = useState(!!draft?.sharePublicly);
   const [pickedPhoto, setPickedPhoto] = useState(null);
+  // A photo is required. When it is missing, a floating panel says so; the
+  // value lists any other details that are missing too.
+  const [photoMissing, setPhotoMissing] = useState(null);
+  const photoInputRef = useRef(null);
   const [locating, setLocating] = useState(false);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState(null);
@@ -69,9 +73,18 @@ export default function SightingForm({ initialSpeciesId, photoFile, modelConfide
     if (!speciesId && species.length) setSpeciesId(initialSpeciesId ?? species[0].id);
   }, [species, speciesId, initialSpeciesId]);
 
-  const pickedPreview = useMemo(() => (pickedPhoto ? URL.createObjectURL(pickedPhoto) : null), [pickedPhoto]);
-  const willHavePhoto = (photoFile && includeScanPhoto) || !!pickedPhoto;
-  useEffect(() => () => pickedPreview && URL.revokeObjectURL(pickedPreview), [pickedPreview]);
+  // The photo sent with the sighting: one picked here, otherwise the scanned one.
+  const chosenPhoto = pickedPhoto || photoFile || null;
+  const photoPreview = useMemo(() => (chosenPhoto ? URL.createObjectURL(chosenPhoto) : null), [chosenPhoto]);
+  useEffect(() => () => photoPreview && URL.revokeObjectURL(photoPreview), [photoPreview]);
+
+  // Close the "Photo is missing" panel with Escape.
+  useEffect(() => {
+    if (!photoMissing) return undefined;
+    const onKey = (e) => { if (e.key === 'Escape') setPhotoMissing(null); };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [photoMissing]);
 
   const btn = accent === 'emerald'
     ? 'bg-emerald-500 hover:bg-emerald-400 focus:border-emerald-500'
@@ -112,6 +125,7 @@ export default function SightingForm({ initialSpeciesId, photoFile, modelConfide
     e.target.value = '';
     if (problem) { setError(problem); return; }
     setError(null);
+    setPhotoMissing(null);
     setPickedPhoto(file);
   };
 
@@ -122,7 +136,13 @@ export default function SightingForm({ initialSpeciesId, photoFile, modelConfide
 
     const la = Number(lat);
     const ln = Number(lng);
-    if (lat === '' || lng === '' || Number.isNaN(la) || Number.isNaN(ln)) {
+    const noLocation = lat === '' || lng === '' || Number.isNaN(la) || Number.isNaN(ln);
+    if (!chosenPhoto) {
+      setPhotoMissing([noLocation && 'location', !speciesId && 'species', !observedOn && 'date seen'].filter(Boolean));
+      return;
+    }
+    setPhotoMissing(null);
+    if (noLocation) {
       setError('Choose a location: use your GPS or tap the map.');
       return;
     }
@@ -142,7 +162,7 @@ export default function SightingForm({ initialSpeciesId, photoFile, modelConfide
       locationSource: mode,
       observedOn,
       notes,
-      photoFile: photoFile && includeScanPhoto ? photoFile : pickedPhoto,
+      photoFile: chosenPhoto,
       modelConfidence,
       sharePublicly,
     };
@@ -270,19 +290,25 @@ export default function SightingForm({ initialSpeciesId, photoFile, modelConfide
             onChange={(e) => setObservedOn(e.target.value)} className={field} />
         </div>
         <div>
-          <span className={label}>Photo <span className="normal-case font-medium text-slate-600">(optional)</span></span>
-          {photoFile ? (
-            <label className="flex items-center gap-2 py-2.5 text-xs text-slate-300 cursor-pointer">
-              <input type="checkbox" checked={includeScanPhoto} onChange={(e) => setIncludeScanPhoto(e.target.checked)} />
-              Include the scanned photo
-            </label>
-          ) : (
-            <label className="w-full cursor-pointer px-3 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-semibold text-slate-200 flex items-center justify-center gap-2 transition-colors">
-              {pickedPreview ? <img src={pickedPreview} alt="" className="w-5 h-5 rounded object-cover" /> : <ImagePlus className="w-4 h-4" />}
-              {pickedPhoto ? 'Change photo' : 'Add a photo'}
-              <input type="file" accept={ACCEPT_ATTR} className="hidden" onChange={pickPhoto} />
-            </label>
-          )}
+          <span className={label}>Photo <span className="normal-case font-medium text-rose-300/80">(required)</span></span>
+          <label
+            id="sighting-photo"
+            className={`w-full min-h-11 cursor-pointer px-3 py-2 rounded-xl border text-xs font-semibold flex items-center gap-2.5 transition-colors ${
+              photoMissing
+                ? 'bg-rose-500/10 border-rose-500/50 text-rose-200 hover:bg-rose-500/15'
+                : 'bg-slate-800 hover:bg-slate-700 border-slate-700 text-slate-200'
+            } ${chosenPhoto ? 'justify-start' : 'justify-center'}`}
+          >
+            {photoPreview
+              ? <img src={photoPreview} alt="Chosen sighting photo" className="w-8 h-8 rounded-lg object-cover shrink-0" />
+              : <ImagePlus className="w-4 h-4 shrink-0" />}
+            <span className="min-w-0 truncate">
+              {chosenPhoto
+                ? <>{pickedPhoto ? 'Photo added' : 'Scanned photo added'} <span className="font-medium text-slate-400">· Change</span></>
+                : 'Add a photo'}
+            </span>
+            <input ref={photoInputRef} type="file" accept={ACCEPT_ATTR} className="hidden" onChange={pickPhoto} />
+          </label>
         </div>
       </div>
 
@@ -298,7 +324,7 @@ export default function SightingForm({ initialSpeciesId, photoFile, modelConfide
       <label className="flex items-start gap-2.5 p-3 rounded-xl bg-slate-950/60 border border-slate-800 text-xs text-slate-300 cursor-pointer">
         <input type="checkbox" className="mt-0.5" checked={sharePublicly} onChange={(e) => setSharePublicly(e.target.checked)} />
         <span>
-          Show my nickname{willHavePhoto ? ' and photo' : ''} with this sighting on the public map
+          Show my nickname and photo with this sighting on the public map
           <span className="block text-slate-500 mt-0.5">
             {user?.displayName
               ? <>Shown as <span className="text-slate-300 font-semibold">{user.displayName}</span>. </>
@@ -319,6 +345,44 @@ export default function SightingForm({ initialSpeciesId, photoFile, modelConfide
         {saving ? <RefreshCw className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
         Submit sighting
       </button>
+
+      {/* Floating notice, drawn over the whole page (also above the Scanner
+          and Map drawers), so it is seen wherever the user is in the form. */}
+      {photoMissing && createPortal(
+        <div
+          role="alertdialog"
+          aria-labelledby="photo-missing-title"
+          aria-describedby="photo-missing-text"
+          className="fixed z-[3000] inset-x-3 bottom-3 sm:inset-x-auto sm:left-1/2 sm:-translate-x-1/2 sm:bottom-6 sm:w-[24rem] modal-in"
+          style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}
+        >
+          <div className="rounded-2xl border border-rose-500/40 bg-slate-900 shadow-2xl shadow-slate-950/70 p-4">
+            <div className="flex items-start gap-3">
+              <div className="w-10 h-10 rounded-xl bg-rose-500/15 border border-rose-500/30 flex items-center justify-center text-rose-300 shrink-0">
+                <ImagePlus className="w-5 h-5" />
+              </div>
+              <div className="min-w-0 flex-1">
+                <h3 id="photo-missing-title" className="text-sm font-bold text-white">Photo is missing</h3>
+                <p id="photo-missing-text" className="mt-1 text-xs text-slate-400 leading-relaxed">
+                  Add a photo of the seagrass so a researcher can verify your sighting.
+                  {photoMissing.length > 0 && (
+                    <span className="block mt-1 text-rose-300/90">Also missing: {photoMissing.join(', ')}.</span>
+                  )}
+                </p>
+              </div>
+              <button type="button" onClick={() => setPhotoMissing(null)} aria-label="Close"
+                className="-mt-1 -mr-1 p-1.5 rounded-lg text-slate-500 hover:text-white hover:bg-slate-800 shrink-0">
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+            <button type="button" onClick={() => photoInputRef.current?.click()}
+              className={`mt-3 w-full py-2.5 rounded-xl ${btn} text-slate-950 text-sm font-bold flex items-center justify-center gap-2`}>
+              <ImagePlus className="w-4 h-4" /> Add a photo
+            </button>
+          </div>
+        </div>,
+        document.body,
+      )}
     </form>
   );
 }

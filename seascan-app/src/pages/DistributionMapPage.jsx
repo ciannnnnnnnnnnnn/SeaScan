@@ -148,49 +148,53 @@ export default function DistributionMapPage() {
   return (
     <div className="bg-slate-950 text-slate-100 font-sans antialiased flex flex-col">
       {/* PAGE HEADER STRIP */}
-      <div className="border-b border-slate-800 bg-slate-900 py-5">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-          <div>
-            <h1 className="text-xl font-bold text-white tracking-tight flex items-center gap-2">
-              <MapPin className="w-5 h-5 text-teal-400" />
-              Mati City Seagrass Distribution Map
+      {/* Phones: title, then one row of controls. Phone held sideways (`short:`):
+          everything in one slim row so the map gets the screen. */}
+      <div className="border-b border-slate-800 bg-slate-900 py-3 sm:py-5 short:py-2">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between lg:gap-4 short:flex-row short:items-center short:gap-3">
+          <div className="min-w-0">
+            <h1 className="text-lg sm:text-xl short:text-sm font-bold text-white tracking-tight flex items-center gap-2 leading-tight">
+              <MapPin className="w-5 h-5 short:w-4 short:h-4 text-teal-400 shrink-0" />
+              <span className="short:truncate">
+                <span className="short:hidden sm:inline">Mati City </span>Seagrass Distribution Map
+              </span>
             </h1>
-            <p className="text-xs text-slate-400 mt-0.5">
+            <p className="text-xs text-slate-400 mt-0.5 short:hidden">
               Verified survey stations from published studies, and community sightings reviewed by researchers.
+            </p>
+            <p className="text-[11px] text-slate-500 mt-1 short:mt-0 tabular-nums">
+              <span className="font-bold text-cyan-300">{visibleStations.length}</span> stations
+              <span className="mx-1.5 text-slate-700">·</span>
+              <span className="font-bold text-amber-400">{visibleSightings.length}</span> community sightings
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-3 text-xs">
-            <label className="flex items-center gap-2 px-3 py-2 rounded-xl bg-slate-950 border border-slate-800">
-              <Filter className="w-3.5 h-3.5 text-teal-400" />
+          <div className="flex items-center gap-2 text-xs lg:shrink-0 short:ml-auto short:shrink-0">
+            <label className="flex-1 min-w-0 lg:flex-none short:flex-none short:w-44 flex items-center gap-2 px-3 min-h-10 rounded-xl bg-slate-950 border border-slate-800">
+              <Filter className="w-3.5 h-3.5 text-teal-400 shrink-0" />
               <span className="sr-only">Filter by species</span>
               <select value={speciesFilter} onChange={(e) => setSpeciesFilter(e.target.value)}
-                className="bg-transparent text-slate-200 focus:outline-none italic">
+                className="w-full min-w-0 truncate bg-transparent text-slate-200 focus:outline-none italic py-2">
                 <option value="all" className="not-italic">All species</option>
                 {species.map((sp) => <option key={sp.id} value={sp.id}>{sp.scientific_name}</option>)}
               </select>
             </label>
-            <div className="px-3 py-2 rounded-xl bg-slate-950 border border-slate-800">
-              <span className="text-slate-500">Stations </span>
-              <span className="font-bold text-cyan-300 tabular-nums">{visibleStations.length}</span>
-            </div>
-            <div className="px-3 py-2 rounded-xl bg-slate-950 border border-slate-800">
-              <span className="text-slate-500">Community sightings </span>
-              <span className="font-bold text-amber-400 tabular-nums">{visibleSightings.length}</span>
-            </div>
             <button
               onClick={resetView}
-              className="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 font-semibold flex items-center gap-2 transition-colors"
+              aria-label="Reset view"
+              title="Reset view"
+              className="shrink-0 min-h-10 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 font-semibold flex items-center gap-2 transition-colors"
             >
               <Crosshair className="w-3.5 h-3.5" />
-              Reset View
+              <span className="hidden sm:inline short:hidden">Reset View</span>
             </button>
             <button
               onClick={handleAddSighting}
-              className="px-3 py-2 rounded-xl bg-teal-500 hover:bg-teal-400 text-slate-950 font-bold flex items-center gap-2 transition-colors"
+              className="shrink-0 min-h-10 px-3 rounded-xl bg-teal-500 hover:bg-teal-400 text-slate-950 font-bold flex items-center gap-1.5 transition-colors"
             >
               <Plus className="w-3.5 h-3.5" />
-              Submit a sighting
+              <span className="hidden sm:inline">Submit a sighting</span>
+              <span className="sm:hidden">Sighting</span>
             </button>
           </div>
         </div>
@@ -206,14 +210,14 @@ export default function DistributionMapPage() {
         </div>
       )}
 
-      <div className="w-full max-w-7xl mx-auto p-4 sm:p-6 lg:p-8 grid grid-cols-1 lg:grid-cols-4 gap-6">
+      <div className="w-full max-w-7xl mx-auto p-3 sm:p-6 lg:p-8 short:p-2 grid grid-cols-1 lg:grid-cols-4 gap-6">
         {/* MAP */}
         <div className="lg:col-span-3">
           {/* `isolate` traps Leaflet's internal z-indexes (panes 400, controls 1000)
-              in this stacking context so they cannot paint over the sticky header. */}
+              in this stacking context so they cannot paint over the sticky header.
+              Height: the screen minus the headers, so the whole map is in view. */}
           <div
-            className="rounded-2xl overflow-hidden border border-slate-800 shadow-2xl shadow-slate-950/60 relative isolate z-0"
-            style={{ height: 'calc(100vh - 16rem)', minHeight: '440px' }}
+            className="rounded-2xl short:rounded-xl overflow-hidden border border-slate-800 shadow-2xl shadow-slate-950/60 relative isolate z-0 h-[calc(100dvh-15rem)] min-h-[420px] sm:h-[calc(100dvh-16rem)] sm:min-h-[440px] short:h-[calc(100dvh-7.25rem)] short:min-h-[220px]"
           >
             {catalogLoading && (
               <div className="absolute inset-0 z-[1000] bg-slate-950/80 flex items-center justify-center gap-2 text-sm text-slate-300">
@@ -354,7 +358,7 @@ export default function DistributionMapPage() {
                       type="button"
                       disabled={st.latitude === null}
                       onClick={() => showStationFromList(st)}
-                      className="font-semibold text-slate-200 hover:text-teal-300 disabled:hover:text-slate-200 disabled:cursor-default text-left"
+                      className="py-1.5 -my-1.5 font-semibold text-slate-200 hover:text-teal-300 disabled:hover:text-slate-200 disabled:cursor-default text-left"
                     >
                       {st.name}
                     </button>

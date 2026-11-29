@@ -190,10 +190,10 @@ export default function HelpPage() {
               </div>
               <div>
                 <span className="block text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-1.5">Rating (optional)</span>
-                <div className="flex gap-1 py-1.5" role="radiogroup" aria-label="Rating">
+                <div className="flex gap-2 py-1.5" role="radiogroup" aria-label="Rating">
                   {[1, 2, 3, 4, 5].map((n) => (
                     <button key={n} type="button" role="radio" aria-checked={rating === n} aria-label={`${n} star${n > 1 ? 's' : ''}`}
-                      onClick={() => setRating(rating === n ? 0 : n)}>
+                      onClick={() => setRating(rating === n ? 0 : n)} className="p-2 -m-1 rounded-lg hover:bg-slate-800/60">
                       <Star className={`w-6 h-6 ${n <= rating ? 'fill-amber-400 text-amber-400' : 'text-slate-600'}`} />
                     </button>
                   ))}

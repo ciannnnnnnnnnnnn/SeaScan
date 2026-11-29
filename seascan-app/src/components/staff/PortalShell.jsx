@@ -29,7 +29,7 @@ export default function PortalShell({ base, title, subtitle, accent = 'teal', ta
 
   const sidebar = (
     <>
-      <div className="p-5 border-b border-slate-800 flex items-center gap-3">
+      <div className="p-5 short:p-3 border-b border-slate-800 flex items-center gap-3">
         <Logo className="w-8 h-8" />
         <div className="flex-1">
           <h1 className="font-semibold text-base text-white">{title}</h1>
@@ -40,7 +40,7 @@ export default function PortalShell({ base, title, subtitle, accent = 'teal', ta
         </button>
       </div>
 
-      <nav className="thin-scroll flex-1 min-h-0 overflow-y-auto p-4 space-y-1 text-xs font-semibold">
+      <nav className="thin-scroll flex-1 min-h-0 overflow-y-auto short:flex-none short:overflow-visible p-4 short:p-2 space-y-1 text-xs font-semibold">
         {tabs.map((tab) => {
           const Icon = tab.icon;
           const isActive = !tool && activeTab === tab.id;
@@ -73,11 +73,11 @@ export default function PortalShell({ base, title, subtitle, accent = 'teal', ta
         <PortalSiteLinks base={base} activeClass={a.active} />
       </nav>
 
-      <div className="p-4 border-t border-slate-800 space-y-2">
+      <div className="p-4 short:p-3 border-t border-slate-800 space-y-2">
         <p className="text-xs text-slate-500 truncate">
           Signed in as <span className="text-slate-300 font-semibold">{accountLabel(user)}</span> · {user?.role}
         </p>
-        <p className="text-xs text-slate-600 leading-snug" title="Session stored in a browser cookie; the access token (JWT) renews automatically while you are active.">
+        <p className="text-xs text-slate-600 leading-snug short:hidden" title="Session stored in a browser cookie; the access token (JWT) renews automatically while you are active.">
           Session: {user?.remembered ? 'kept 30 days' : 'ends when the browser closes'} · token valid until {timeOf(user?.jwt?.expiresAt)}
           {user && !user.jwt?.hookEnabled && <span className="block text-amber-400/70">JWT role claims not enabled yet</span>}
         </p>
@@ -95,13 +95,13 @@ export default function PortalShell({ base, title, subtitle, accent = 'teal', ta
 
   return (
     <div className="h-dvh flex min-w-0 w-full overflow-hidden bg-slate-950 text-slate-100 font-sans antialiased">
-      <aside className="hidden md:flex w-64 h-full bg-slate-900 border-r border-slate-800 flex-col shrink-0">
+      <aside className="hidden md:flex w-64 h-full bg-slate-900 border-r border-slate-800 flex-col shrink-0 short:overflow-y-auto thin-scroll">
         {sidebar}
       </aside>
 
       {menuOpen && (
         <div className="md:hidden fixed inset-0 z-50 bg-slate-950/70 backdrop-in" onClick={(e) => { if (e.target === e.currentTarget) setMenuOpen(false); }}>
-          <aside className="drawer-in-left w-72 max-w-[85vw] h-full bg-slate-900 border-r border-slate-800 flex flex-col">
+          <aside className="drawer-in-left w-72 max-w-[85vw] h-full bg-slate-900 border-r border-slate-800 flex flex-col short:overflow-y-auto thin-scroll">
             {sidebar}
           </aside>
         </div>

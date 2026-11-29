@@ -5,6 +5,10 @@
   --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, "Segoe UI", sans-serif;
 }
 
+/* `short:` = a phone held sideways (wide but very little height). Used to make
+   headers compact so the content, e.g. the map, still fits on the screen. */
+@custom-variant short (@media (orientation: landscape) and (max-height: 500px));
+
 /* Tailwind's reset leaves buttons with the arrow cursor. In the base layer so
    utilities such as cursor-not-allowed still win. */
 @layer base {
