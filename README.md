@@ -17,6 +17,8 @@ Seagrass identification and distribution system for Mati City (DORSU BSIT capsto
 The species profile, the scan result ("View in 3D") and the library use the 9 models in
 `seascan-app/public/models/seagrass/`. These are web copies (Meshopt geometry, WebP textures)
 made from the originals in `3D/<species>/<species>_LOD0..3.glb`, which stay outside the app.
+The originals (models, `.blend` sources, textures, renders) are stored with Git LFS: run
+`git lfs install` once before cloning, or `git lfs pull` after, to get the real files.
 
 **Add or replace a model**
 

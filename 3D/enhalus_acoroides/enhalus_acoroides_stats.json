@@ -1,0 +1,30 @@
+{
+ "LOD0": {
+  "vertices": 146446,
+  "faces": 148840,
+  "tris": 289820,
+  "edges": 293750,
+  "bones": 85
+ },
+ "LOD1": {
+  "vertices": 23637,
+  "faces": 23992,
+  "tris": 45942,
+  "edges": 46963,
+  "bones": 85
+ },
+ "LOD2": {
+  "vertices": 6198,
+  "faces": 6362,
+  "tris": 11724,
+  "edges": 12224,
+  "bones": 85
+ },
+ "LOD3": {
+  "vertices": 1311,
+  "faces": 1324,
+  "tris": 2550,
+  "edges": 2599,
+  "bones": 85
+ }
+}

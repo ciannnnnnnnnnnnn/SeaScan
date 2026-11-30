@@ -1,0 +1,1784 @@
+{
+ "cymodocea_rotundata": {
+  "LOD0": {
+   "vertices": 71674,
+   "faces": 71982,
+   "tris_total": 143104,
+   "quads": 71122,
+   "tri_faces": 860,
+   "ngons": 0,
+   "shells": 61,
+   "nonmanifold_edges": 0,
+   "inconsistent_winding": 0,
+   "inverted_shells": 0,
+   "degenerate_faces": 0,
+   "uv_u_out_of_range": 0,
+   "max_bone_influences": 2,
+   "unnormalized_weights": 0,
+   "morph_targets": [
+    "current_sway_left",
+    "current_sway_right",
+    "wave_surge",
+    "low_tide_flattened",
+    "wilted"
+   ],
+   "glb": {
+    "size_mb": 14.3,
+    "animations": [
+     "current_sway_loop"
+    ],
+    "joints": 41,
+    "morphs": 5
+   }
+  },
+  "LOD1": {
+   "vertices": 13444,
+   "faces": 13560,
+   "tris_total": 26644,
+   "quads": 13084,
+   "tri_faces": 476,
+   "ngons": 0,
+   "shells": 61,
+   "nonmanifold_edges": 0,
+   "inconsistent_winding": 0,
+   "inverted_shells": 0,
+   "degenerate_faces": 0,
+   "uv_u_out_of_range": 0,
+   "max_bone_influences": 2,
+   "unnormalized_weights": 0,
+   "morph_targets": [
+    "current_sway_left",
+    "current_sway_right",
+    "wave_surge",
+    "low_tide_flattened",
+    "wilted"
+   ],
+   "glb": {
+    "size_mb": 3.5,
+    "animations": [
+     "current_sway_loop"
+    ],
+    "joints": 41,
+    "morphs": 5
+   }
+  },
+  "LOD2": {
+   "vertices": 3941,
+   "faces": 4033,
+   "tris_total": 7638,
+   "quads": 3605,
+   "tri_faces": 428,
+   "ngons": 0,
+   "shells": 61,
+   "nonmanifold_edges": 0,
+   "inconsistent_winding": 0,
+   "inverted_shells": 0,
+   "degenerate_faces": 0,
+   "uv_u_out_of_range": 0,
+   "max_bone_influences": 2,
+   "unnormalized_weights": 0,
+   "morph_targets": [
+    "current_sway_left",
+    "current_sway_right",
+    "wave_surge",
+    "low_tide_flattened",
+    "wilted"
+   ],
+   "glb": {
+    "size_mb": 1.7,
+    "animations": [
+     "current_sway_loop"
+    ],
+    "joints": 41,
+    "morphs": 5
+   }
+  },
+  "LOD3": {
+   "vertices": 1336,
+   "faces": 1360,
+   "tris_total": 2564,
+   "quads": 1204,
+   "tri_faces": 156,
+   "ngons": 0,
+   "shells": 27,
+   "nonmanifold_edges": 0,
+   "inconsistent_winding": 0,
+   "inverted_shells": 0,
+   "degenerate_faces": 0,
+   "uv_u_out_of_range": 0,
+   "max_bone_influences": 2,
+   "unnormalized_weights": 0,
+   "morph_targets": [
+    "current_sway_left",
+    "current_sway_right",
+    "wave_surge",
+    "low_tide_flattened",
+    "wilted"
+   ],
+   "glb": {
+    "size_mb": 1.2,
+    "animations": [
+     "current_sway_loop"
+    ],
+    "joints": 41,
+    "morphs": 5
+   }
+  },
+  "textures": {
+   "cymodocea_rotundata_leaf_roughness.png": [
+    512,
+    4096,
+    true
+   ],
+   "cymodocea_rotundata_rhizome_root_atlas_displacement.png": [
+    2048,
+    2048,
+    true
+   ],
+   "cymodocea_rotundata_leaf_displacement.png": [
+    512,
+    4096,
+    true
+   ],
+   "cymodocea_rotundata_leaf_normal_gl.png": [
+    512,
+    4096,
+    true
+   ],
+   "cymodocea_rotundata_leaf_ORM.png": [
+    512,
+    4096,
+    true
+   ],
+   "cymodocea_rotundata_rhizome_root_atlas_ao.png": [
+    2048,
+    2048,
+    true
+   ],
+   "cymodocea_rotundata_leaf_albedo.png": [
+    512,
+    4096,
+    true
+   ],
+   "cymodocea_rotundata_rhizome_root_atlas_roughness.png": [
+    2048,
+    2048,
+    true
+   ],
+   "cymodocea_rotundata_leaf_ao.png": [
+    512,
+    4096,
+    true
+   ],
+   "cymodocea_rotundata_rhizome_root_atlas_ORM.png": [
+    2048,
+    2048,
+    true
+   ],
+   "cymodocea_rotundata_rhizome_root_atlas_metallic.png": [
+    2048,
+    2048,
+    true
+   ],
+   "cymodocea_rotundata_leaf_metallic.png": [
+    512,
+    4096,
+    true
+   ],
+   "cymodocea_rotundata_rhizome_root_atlas_normal_gl.png": [
+    2048,
+    2048,
+    true
+   ],
+   "cymodocea_rotundata_rhizome_root_atlas_albedo.png": [
+    2048,
+    2048,
+    true
+   ]
+  }
+ },
+ "cymodocea_serrulata": {
+  "LOD0": {
+   "vertices": 109064,
+   "faces": 109372,
+   "tris_total": 217884,
+   "quads": 108512,
+   "tri_faces": 860,
+   "ngons": 0,
+   "shells": 61,
+   "nonmanifold_edges": 0,
+   "inconsistent_winding": 0,
+   "inverted_shells": 0,
+   "degenerate_faces": 0,
+   "uv_u_out_of_range": 0,
+   "max_bone_influences": 2,
+   "unnormalized_weights": 0,
+   "morph_targets": [
+    "current_sway_left",
+    "current_sway_right",
+    "wave_surge",
+    "low_tide_flattened",
+    "wilted"
+   ],
+   "glb": {
+    "size_mb": 24.2,
+    "animations": [
+     "current_sway_loop"
+    ],
+    "joints": 42,
+    "morphs": 5
+   }
+  },
+  "LOD1": {
+   "vertices": 19976,
+   "faces": 20092,
+   "tris_total": 39708,
+   "quads": 19616,
+   "tri_faces": 476,
+   "ngons": 0,
+   "shells": 61,
+   "nonmanifold_edges": 0,
+   "inconsistent_winding": 0,
+   "inverted_shells": 0,
+   "degenerate_faces": 0,
+   "uv_u_out_of_range": 0,
+   "max_bone_influences": 2,
+   "unnormalized_weights": 0,
+   "morph_targets": [
+    "current_sway_left",
+    "current_sway_right",
+    "wave_surge",
+    "low_tide_flattened",
+    "wilted"
+   ],
+   "glb": {
+    "size_mb": 5.1,
+    "animations": [
+     "current_sway_loop"
+    ],
+    "joints": 42,
+    "morphs": 5
+   }
+  },
+  "LOD2": {
+   "vertices": 5759,
+   "faces": 5851,
+   "tris_total": 11274,
+   "quads": 5423,
+   "tri_faces": 428,
+   "ngons": 0,
+   "shells": 61,
+   "nonmanifold_edges": 0,
+   "inconsistent_winding": 0,
+   "inverted_shells": 0,
+   "degenerate_faces": 0,
+   "uv_u_out_of_range": 0,
+   "max_bone_influences": 2,
+   "unnormalized_weights": 0,
+   "morph_targets": [
+    "current_sway_left",
+    "current_sway_right",
+    "wave_surge",
+    "low_tide_flattened",
+    "wilted"
+   ],
+   "glb": {
+    "size_mb": 2.3,
+    "animations": [
+     "current_sway_loop"
+    ],
+    "joints": 42,
+    "morphs": 5
+   }
+  },
+  "LOD3": {
+   "vertices": 1386,
+   "faces": 1410,
+   "tris_total": 2664,
+   "quads": 1254,
+   "tri_faces": 156,
+   "ngons": 0,
+   "shells": 27,
+   "nonmanifold_edges": 0,
+   "inconsistent_winding": 0,
+   "inverted_shells": 0,
+   "degenerate_faces": 0,
+   "uv_u_out_of_range": 0,
+   "max_bone_influences": 2,
+   "unnormalized_weights": 0,
+   "morph_targets": [
+    "current_sway_left",
+    "current_sway_right",
+    "wave_surge",
+    "low_tide_flattened",
+    "wilted"
+   ],
+   "glb": {
+    "size_mb": 1.4,
+    "animations": [
+     "current_sway_loop"
+    ],
+    "joints": 42,
+    "morphs": 5
+   }
+  },
+  "textures": {
+   "cymodocea_serrulata_leaf_ao.png": [
+    1024,
+    4096,
+    true
+   ],
+   "cymodocea_serrulata_rhizome_root_atlas_ao.png": [
+    2048,
+    2048,
+    true
+   ],
+   "cymodocea_serrulata_rhizome_root_atlas_albedo.png": [
+    2048,
+    2048,
+    true
+   ],
+   "cymodocea_serrulata_rhizome_root_atlas_normal_gl.png": [
+    2048,
+    2048,
+    true
+   ],
+   "cymodocea_serrulata_leaf_normal_gl.png": [
+    1024,
+    4096,
+    true
+   ],
+   "cymodocea_serrulata_leaf_displacement.png": [
+    1024,
+    4096,
+    true
+   ],
+   "cymodocea_serrulata_rhizome_root_atlas_ORM.png": [
+    2048,
+    2048,
+    true
+   ],
+   "cymodocea_serrulata_rhizome_root_atlas_metallic.png": [
+    2048,
+    2048,
+    true
+   ],
+   "cymodocea_serrulata_rhizome_root_atlas_displacement.png": [
+    2048,
+    2048,
+    true
+   ],
+   "cymodocea_serrulata_leaf_metallic.png": [
+    1024,
+    4096,
+    true
+   ],
+   "cymodocea_serrulata_leaf_ORM.png": [
+    1024,
+    4096,
+    true
+   ],
+   "cymodocea_serrulata_rhizome_root_atlas_roughness.png": [
+    2048,
+    2048,
+    true
+   ],
+   "cymodocea_serrulata_leaf_albedo.png": [
+    1024,
+    4096,
+    true
+   ],
+   "cymodocea_serrulata_leaf_roughness.png": [
+    1024,
+    4096,
+    true
+   ]
+  }
+ },
+ "enhalus_acoroides": {
+  "LOD0": {
+   "vertices": 146446,
+   "faces": 148840,
+   "tris_total": 289820,
+   "quads": 140980,
+   "tri_faces": 7860,
+   "ngons": 0,
+   "shells": 768,
+   "nonmanifold_edges": 0,
+   "inconsistent_winding": 0,
+   "inverted_shells": 0,
+   "degenerate_faces": 0,
+   "uv_u_out_of_range": 0,
+   "max_bone_influences": 2,
+   "unnormalized_weights": 0,
+   "morph_targets": [
+    "current_sway_left",
+    "current_sway_right",
+    "wave_surge",
+    "low_tide_flattened",
+    "wilted"
+   ],
+   "glb": {
+    "size_mb": 30.3,
+    "animations": [
+     "current_sway_loop"
+    ],
+    "joints": 85,
+    "morphs": 5
+   }
+  },
+  "LOD1": {
+   "vertices": 23637,
+   "faces": 23992,
+   "tris_total": 45942,
+   "quads": 21950,
+   "tri_faces": 2042,
+   "ngons": 0,
+   "shells": 333,
+   "nonmanifold_edges": 0,
+   "inconsistent_winding": 0,
+   "inverted_shells": 0,
+   "degenerate_faces": 0,
+   "uv_u_out_of_range": 0,
+   "max_bone_influences": 2,
+   "unnormalized_weights": 0,
+   "morph_targets": [
+    "current_sway_left",
+    "current_sway_right",
+    "wave_surge",
+    "low_tide_flattened",
+    "wilted"
+   ],
+   "glb": {
+    "size_mb": 6.4,
+    "animations": [
+     "current_sway_loop"
+    ],
+    "joints": 85,
+    "morphs": 5
+   }
+  },
+  "LOD2": {
+   "vertices": 6198,
+   "faces": 6362,
+   "tris_total": 11724,
+   "quads": 5362,
+   "tri_faces": 1000,
+   "ngons": 0,
+   "shells": 168,
+   "nonmanifold_edges": 0,
+   "inconsistent_winding": 0,
+   "inverted_shells": 0,
+   "degenerate_faces": 0,
+   "uv_u_out_of_range": 0,
+   "max_bone_influences": 2,
+   "unnormalized_weights": 0,
+   "morph_targets": [
+    "current_sway_left",
+    "current_sway_right",
+    "wave_surge",
+    "low_tide_flattened",
+    "wilted"
+   ],
+   "glb": {
+    "size_mb": 3.0,
+    "animations": [
+     "current_sway_loop"
+    ],
+    "joints": 85,
+    "morphs": 5
+   }
+  },
+  "LOD3": {
+   "vertices": 1311,
+   "faces": 1324,
+   "tris_total": 2550,
+   "quads": 1226,
+   "tri_faces": 98,
+   "ngons": 0,
+   "shells": 18,
+   "nonmanifold_edges": 0,
+   "inconsistent_winding": 0,
+   "inverted_shells": 0,
+   "degenerate_faces": 0,
+   "uv_u_out_of_range": 0,
+   "max_bone_influences": 2,
+   "unnormalized_weights": 0,
+   "morph_targets": [
+    "current_sway_left",
+    "current_sway_right",
+    "wave_surge",
+    "low_tide_flattened",
+    "wilted"
+   ],
+   "glb": {
+    "size_mb": 2.0,
+    "animations": [
+     "current_sway_loop"
+    ],
+    "joints": 85,
+    "morphs": 5
+   }
+  },
+  "textures": {
+   "enhalus_acoroides_leaf_normal_gl.png": [
+    1024,
+    4096,
+    true
+   ],
+   "enhalus_acoroides_rhizome_root_atlas_ao.png": [
+    2048,
+    2048,
+    true
+   ],
+   "enhalus_acoroides_rhizome_root_atlas_normal_gl.png": [
+    2048,
+    2048,
+    true
+   ],
+   "enhalus_acoroides_rhizome_root_atlas_metallic.png": [
+    2048,
+    2048,
+    true
+   ],
+   "enhalus_acoroides_leaf_ORM.png": [
+    1024,
+    4096,
+    true
+   ],
+   "enhalus_acoroides_rhizome_root_atlas_roughness.png": [
+    2048,
+    2048,
+    true
+   ],
+   "enhalus_acoroides_rhizome_root_atlas_ORM.png": [
+    2048,
+    2048,
+    true
+   ],
+   "enhalus_acoroides_leaf_roughness.png": [
+    1024,
+    4096,
+    true
+   ],
+   "enhalus_acoroides_rhizome_root_atlas_displacement.png": [
+    2048,
+    2048,
+    true
+   ],
+   "enhalus_acoroides_leaf_ao.png": [
+    1024,
+    4096,
+    true
+   ],
+   "enhalus_acoroides_leaf_albedo.png": [
+    1024,
+    4096,
+    true
+   ],
+   "enhalus_acoroides_leaf_metallic.png": [
+    1024,
+    4096,
+    true
+   ],
+   "enhalus_acoroides_rhizome_root_atlas_albedo.png": [
+    2048,
+    2048,
+    true
+   ],
+   "enhalus_acoroides_leaf_displacement.png": [
+    1024,
+    4096,
+    true
+   ]
+  }
+ },
+ "halodule_pinifolia": {
+  "LOD0": {
+   "vertices": 52396,
+   "faces": 52742,
+   "tris_total": 104552,
+   "quads": 51810,
+   "tri_faces": 932,
+   "ngons": 0,
+   "shells": 60,
+   "nonmanifold_edges": 0,
+   "inconsistent_winding": 0,
+   "inverted_shells": 0,
+   "degenerate_faces": 0,
+   "uv_u_out_of_range": 0,
+   "max_bone_influences": 2,
+   "unnormalized_weights": 0,
+   "morph_targets": [
+    "current_sway_left",
+    "current_sway_right",
+    "wave_surge",
+    "low_tide_flattened",
+    "wilted"
+   ],
+   "glb": {
+    "size_mb": 9.9,
+    "animations": [
+     "current_sway_loop"
+    ],
+    "joints": 37,
+    "morphs": 5
+   }
+  },
+  "LOD1": {
+   "vertices": 10470,
+   "faces": 10598,
+   "tris_total": 20700,
+   "quads": 10102,
+   "tri_faces": 496,
+   "ngons": 0,
+   "shells": 60,
+   "nonmanifold_edges": 0,
+   "inconsistent_winding": 0,
+   "inverted_shells": 0,
+   "degenerate_faces": 0,
+   "uv_u_out_of_range": 0,
+   "max_bone_influences": 2,
+   "unnormalized_weights": 0,
+   "morph_targets": [
+    "current_sway_left",
+    "current_sway_right",
+    "wave_surge",
+    "low_tide_flattened",
+    "wilted"
+   ],
+   "glb": {
+    "size_mb": 2.5,
+    "animations": [
+     "current_sway_loop"
+    ],
+    "joints": 37,
+    "morphs": 5
+   }
+  },
+  "LOD2": {
+   "vertices": 3373,
+   "faces": 3470,
+   "tris_total": 6506,
+   "quads": 3036,
+   "tri_faces": 434,
+   "ngons": 0,
+   "shells": 60,
+   "nonmanifold_edges": 0,
+   "inconsistent_winding": 0,
+   "inverted_shells": 0,
+   "degenerate_faces": 0,
+   "uv_u_out_of_range": 0,
+   "max_bone_influences": 2,
+   "unnormalized_weights": 0,
+   "morph_targets": [
+    "current_sway_left",
+    "current_sway_right",
+    "wave_surge",
+    "low_tide_flattened",
+    "wilted"
+   ],
+   "glb": {
+    "size_mb": 1.2,
+    "animations": [
+     "current_sway_loop"
+    ],
+    "joints": 37,
+    "morphs": 5
+   }
+  },
+  "LOD3": {
+   "vertices": 1347,
+   "faces": 1382,
+   "tris_total": 2578,
+   "quads": 1196,
+   "tri_faces": 186,
+   "ngons": 0,
+   "shells": 29,
+   "nonmanifold_edges": 0,
+   "inconsistent_winding": 0,
+   "inverted_shells": 0,
+   "degenerate_faces": 0,
+   "uv_u_out_of_range": 0,
+   "max_bone_influences": 2,
+   "unnormalized_weights": 0,
+   "morph_targets": [
+    "current_sway_left",
+    "current_sway_right",
+    "wave_surge",
+    "low_tide_flattened",
+    "wilted"
+   ],
+   "glb": {
+    "size_mb": 0.9,
+    "animations": [
+     "current_sway_loop"
+    ],
+    "joints": 37,
+    "morphs": 5
+   }
+  },
+  "textures": {
+   "halodule_pinifolia_rhizome_root_atlas_albedo.png": [
+    2048,
+    2048,
+    true
+   ],
+   "halodule_pinifolia_rhizome_root_atlas_roughness.png": [
+    2048,
+    2048,
+    true
+   ],
+   "halodule_pinifolia_leaf_displacement.png": [
+    256,
+    4096,
+    true
+   ],
+   "halodule_pinifolia_rhizome_root_atlas_ORM.png": [
+    2048,
+    2048,
+    true
+   ],
+   "halodule_pinifolia_rhizome_root_atlas_normal_gl.png": [
+    2048,
+    2048,
+    true
+   ],
+   "halodule_pinifolia_leaf_metallic.png": [
+    256,
+    4096,
+    true
+   ],
+   "halodule_pinifolia_rhizome_root_atlas_metallic.png": [
+    2048,
+    2048,
+    true
+   ],
+   "halodule_pinifolia_leaf_ao.png": [
+    256,
+    4096,
+    true
+   ],
+   "halodule_pinifolia_leaf_roughness.png": [
+    256,
+    4096,
+    true
+   ],
+   "halodule_pinifolia_rhizome_root_atlas_ao.png": [
+    2048,
+    2048,
+    true
+   ],
+   "halodule_pinifolia_leaf_normal_gl.png": [
+    256,
+    4096,
+    true
+   ],
+   "halodule_pinifolia_leaf_ORM.png": [
+    256,
+    4096,
+    true
+   ],
+   "halodule_pinifolia_rhizome_root_atlas_displacement.png": [
+    2048,
+    2048,
+    true
+   ],
+   "halodule_pinifolia_leaf_albedo.png": [
+    256,
+    4096,
+    true
+   ]
+  }
+ },
+ "halodule_uninervis": {
+  "LOD0": {
+   "vertices": 68798,
+   "faces": 69144,
+   "tris_total": 137356,
+   "quads": 68212,
+   "tri_faces": 932,
+   "ngons": 0,
+   "shells": 60,
+   "nonmanifold_edges": 0,
+   "inconsistent_winding": 0,
+   "inverted_shells": 0,
+   "degenerate_faces": 0,
+   "uv_u_out_of_range": 0,
+   "max_bone_influences": 2,
+   "unnormalized_weights": 0,
+   "morph_targets": [
+    "current_sway_left",
+    "current_sway_right",
+    "wave_surge",
+    "low_tide_flattened",
+    "wilted"
+   ],
+   "glb": {
+    "size_mb": 13.5,
+    "animations": [
+     "current_sway_loop"
+    ],
+    "joints": 37,
+    "morphs": 5
+   }
+  },
+  "LOD1": {
+   "vertices": 12986,
+   "faces": 13114,
+   "tris_total": 25732,
+   "quads": 12618,
+   "tri_faces": 496,
+   "ngons": 0,
+   "shells": 60,
+   "nonmanifold_edges": 0,
+   "inconsistent_winding": 0,
+   "inverted_shells": 0,
+   "degenerate_faces": 0,
+   "uv_u_out_of_range": 0,
+   "max_bone_influences": 2,
+   "unnormalized_weights": 0,
+   "morph_targets": [
+    "current_sway_left",
+    "current_sway_right",
+    "wave_surge",
+    "low_tide_flattened",
+    "wilted"
+   ],
+   "glb": {
+    "size_mb": 3.2,
+    "animations": [
+     "current_sway_loop"
+    ],
+    "joints": 37,
+    "morphs": 5
+   }
+  },
+  "LOD2": {
+   "vertices": 4173,
+   "faces": 4270,
+   "tris_total": 8106,
+   "quads": 3836,
+   "tri_faces": 434,
+   "ngons": 0,
+   "shells": 60,
+   "nonmanifold_edges": 0,
+   "inconsistent_winding": 0,
+   "inverted_shells": 0,
+   "degenerate_faces": 0,
+   "uv_u_out_of_range": 0,
+   "max_bone_influences": 2,
+   "unnormalized_weights": 0,
+   "morph_targets": [
+    "current_sway_left",
+    "current_sway_right",
+    "wave_surge",
+    "low_tide_flattened",
+    "wilted"
+   ],
+   "glb": {
+    "size_mb": 1.5,
+    "animations": [
+     "current_sway_loop"
+    ],
+    "joints": 37,
+    "morphs": 5
+   }
+  },
+  "LOD3": {
+   "vertices": 1458,
+   "faces": 1501,
+   "tris_total": 2784,
+   "quads": 1283,
+   "tri_faces": 218,
+   "ngons": 0,
+   "shells": 33,
+   "nonmanifold_edges": 0,
+   "inconsistent_winding": 0,
+   "inverted_shells": 0,
+   "degenerate_faces": 0,
+   "uv_u_out_of_range": 0,
+   "max_bone_influences": 2,
+   "unnormalized_weights": 0,
+   "morph_targets": [
+    "current_sway_left",
+    "current_sway_right",
+    "wave_surge",
+    "low_tide_flattened",
+    "wilted"
+   ],
+   "glb": {
+    "size_mb": 1.0,
+    "animations": [
+     "current_sway_loop"
+    ],
+    "joints": 37,
+    "morphs": 5
+   }
+  },
+  "textures": {
+   "halodule_uninervis_leaf_roughness.png": [
+    512,
+    4096,
+    true
+   ],
+   "halodule_uninervis_leaf_normal_gl.png": [
+    512,
+    4096,
+    true
+   ],
+   "halodule_uninervis_rhizome_root_atlas_albedo.png": [
+    2048,
+    2048,
+    true
+   ],
+   "halodule_uninervis_leaf_ao.png": [
+    512,
+    4096,
+    true
+   ],
+   "halodule_uninervis_rhizome_root_atlas_metallic.png": [
+    2048,
+    2048,
+    true
+   ],
+   "halodule_uninervis_rhizome_root_atlas_roughness.png": [
+    2048,
+    2048,
+    true
+   ],
+   "halodule_uninervis_leaf_metallic.png": [
+    512,
+    4096,
+    true
+   ],
+   "halodule_uninervis_rhizome_root_atlas_normal_gl.png": [
+    2048,
+    2048,
+    true
+   ],
+   "halodule_uninervis_leaf_displacement.png": [
+    512,
+    4096,
+    true
+   ],
+   "halodule_uninervis_leaf_albedo.png": [
+    512,
+    4096,
+    true
+   ],
+   "halodule_uninervis_leaf_ORM.png": [
+    512,
+    4096,
+    true
+   ],
+   "halodule_uninervis_rhizome_root_atlas_ORM.png": [
+    2048,
+    2048,
+    true
+   ],
+   "halodule_uninervis_rhizome_root_atlas_displacement.png": [
+    2048,
+    2048,
+    true
+   ],
+   "halodule_uninervis_rhizome_root_atlas_ao.png": [
+    2048,
+    2048,
+    true
+   ]
+  }
+ },
+ "halophila_minor": {
+  "LOD0": {
+   "vertices": 34670,
+   "faces": 34784,
+   "tris_total": 69172,
+   "quads": 34388,
+   "tri_faces": 396,
+   "ngons": 0,
+   "shells": 42,
+   "nonmanifold_edges": 0,
+   "inconsistent_winding": 0,
+   "inverted_shells": 0,
+   "degenerate_faces": 0,
+   "uv_u_out_of_range": 0,
+   "max_bone_influences": 2,
+   "unnormalized_weights": 0,
+   "morph_targets": [
+    "current_sway_left",
+    "current_sway_right",
+    "wave_surge",
+    "low_tide_flattened",
+    "wilted"
+   ],
+   "glb": {
+    "size_mb": 7.4,
+    "animations": [
+     "current_sway_loop"
+    ],
+    "joints": 41,
+    "morphs": 5
+   }
+  },
+  "LOD1": {
+   "vertices": 6480,
+   "faces": 6496,
+   "tris_total": 12792,
+   "quads": 6296,
+   "tri_faces": 200,
+   "ngons": 0,
+   "shells": 42,
+   "nonmanifold_edges": 0,
+   "inconsistent_winding": 0,
+   "inverted_shells": 0,
+   "degenerate_faces": 0,
+   "uv_u_out_of_range": 0,
+   "max_bone_influences": 2,
+   "unnormalized_weights": 0,
+   "morph_targets": [
+    "current_sway_left",
+    "current_sway_right",
+    "wave_surge",
+    "low_tide_flattened",
+    "wilted"
+   ],
+   "glb": {
+    "size_mb": 2.0,
+    "animations": [
+     "current_sway_loop"
+    ],
+    "joints": 41,
+    "morphs": 5
+   }
+  },
+  "LOD2": {
+   "vertices": 1973,
+   "faces": 2006,
+   "tris_total": 3818,
+   "quads": 1812,
+   "tri_faces": 194,
+   "ngons": 0,
+   "shells": 32,
+   "nonmanifold_edges": 0,
+   "inconsistent_winding": 0,
+   "inverted_shells": 0,
+   "degenerate_faces": 0,
+   "uv_u_out_of_range": 0,
+   "max_bone_influences": 2,
+   "unnormalized_weights": 0,
+   "morph_targets": [
+    "current_sway_left",
+    "current_sway_right",
+    "wave_surge",
+    "low_tide_flattened",
+    "wilted"
+   ],
+   "glb": {
+    "size_mb": 1.0,
+    "animations": [
+     "current_sway_loop"
+    ],
+    "joints": 41,
+    "morphs": 5
+   }
+  },
+  "LOD3": {
+   "vertices": 870,
+   "faces": 883,
+   "tris_total": 1652,
+   "quads": 769,
+   "tri_faces": 114,
+   "ngons": 0,
+   "shells": 22,
+   "nonmanifold_edges": 0,
+   "inconsistent_winding": 0,
+   "inverted_shells": 0,
+   "degenerate_faces": 0,
+   "uv_u_out_of_range": 0,
+   "max_bone_influences": 2,
+   "unnormalized_weights": 0,
+   "morph_targets": [
+    "current_sway_left",
+    "current_sway_right",
+    "wave_surge",
+    "low_tide_flattened",
+    "wilted"
+   ],
+   "glb": {
+    "size_mb": 0.8,
+    "animations": [
+     "current_sway_loop"
+    ],
+    "joints": 41,
+    "morphs": 5
+   }
+  },
+  "textures": {
+   "halophila_minor_leaf_normal_gl.png": [
+    1024,
+    1024,
+    true
+   ],
+   "halophila_minor_leaf_roughness.png": [
+    1024,
+    1024,
+    true
+   ],
+   "halophila_minor_leaf_albedo.png": [
+    1024,
+    1024,
+    true
+   ],
+   "halophila_minor_leaf_displacement.png": [
+    1024,
+    1024,
+    true
+   ],
+   "halophila_minor_leaf_ao.png": [
+    1024,
+    1024,
+    true
+   ],
+   "halophila_minor_rhizome_root_atlas_normal_gl.png": [
+    2048,
+    2048,
+    true
+   ],
+   "halophila_minor_rhizome_root_atlas_ao.png": [
+    2048,
+    2048,
+    true
+   ],
+   "halophila_minor_rhizome_root_atlas_displacement.png": [
+    2048,
+    2048,
+    true
+   ],
+   "halophila_minor_leaf_metallic.png": [
+    1024,
+    1024,
+    true
+   ],
+   "halophila_minor_rhizome_root_atlas_ORM.png": [
+    2048,
+    2048,
+    true
+   ],
+   "halophila_minor_rhizome_root_atlas_metallic.png": [
+    2048,
+    2048,
+    true
+   ],
+   "halophila_minor_leaf_ORM.png": [
+    1024,
+    1024,
+    true
+   ],
+   "halophila_minor_rhizome_root_atlas_roughness.png": [
+    2048,
+    2048,
+    true
+   ],
+   "halophila_minor_rhizome_root_atlas_albedo.png": [
+    2048,
+    2048,
+    true
+   ]
+  }
+ },
+ "halophila_ovalis": {
+  "LOD0": {
+   "vertices": 51838,
+   "faces": 51972,
+   "tris_total": 103488,
+   "quads": 51516,
+   "tri_faces": 456,
+   "ngons": 0,
+   "shells": 47,
+   "nonmanifold_edges": 0,
+   "inconsistent_winding": 0,
+   "inverted_shells": 0,
+   "degenerate_faces": 0,
+   "uv_u_out_of_range": 0,
+   "max_bone_influences": 2,
+   "unnormalized_weights": 0,
+   "morph_targets": [
+    "current_sway_left",
+    "current_sway_right",
+    "wave_surge",
+    "low_tide_flattened",
+    "wilted"
+   ],
+   "glb": {
+    "size_mb": 11.3,
+    "animations": [
+     "current_sway_loop"
+    ],
+    "joints": 41,
+    "morphs": 5
+   }
+  },
+  "LOD1": {
+   "vertices": 9634,
+   "faces": 9660,
+   "tris_total": 19080,
+   "quads": 9420,
+   "tri_faces": 240,
+   "ngons": 0,
+   "shells": 47,
+   "nonmanifold_edges": 0,
+   "inconsistent_winding": 0,
+   "inverted_shells": 0,
+   "degenerate_faces": 0,
+   "uv_u_out_of_range": 0,
+   "max_bone_influences": 2,
+   "unnormalized_weights": 0,
+   "morph_targets": [
+    "current_sway_left",
+    "current_sway_right",
+    "wave_surge",
+    "low_tide_flattened",
+    "wilted"
+   ],
+   "glb": {
+    "size_mb": 2.9,
+    "animations": [
+     "current_sway_loop"
+    ],
+    "joints": 41,
+    "morphs": 5
+   }
+  },
+  "LOD2": {
+   "vertices": 2767,
+   "faces": 2810,
+   "tris_total": 5386,
+   "quads": 2576,
+   "tri_faces": 234,
+   "ngons": 0,
+   "shells": 37,
+   "nonmanifold_edges": 0,
+   "inconsistent_winding": 0,
+   "inverted_shells": 0,
+   "degenerate_faces": 0,
+   "uv_u_out_of_range": 0,
+   "max_bone_influences": 2,
+   "unnormalized_weights": 0,
+   "morph_targets": [
+    "current_sway_left",
+    "current_sway_right",
+    "wave_surge",
+    "low_tide_flattened",
+    "wilted"
+   ],
+   "glb": {
+    "size_mb": 1.5,
+    "animations": [
+     "current_sway_loop"
+    ],
+    "joints": 41,
+    "morphs": 5
+   }
+  },
+  "LOD3": {
+   "vertices": 855,
+   "faces": 868,
+   "tris_total": 1622,
+   "quads": 754,
+   "tri_faces": 114,
+   "ngons": 0,
+   "shells": 22,
+   "nonmanifold_edges": 0,
+   "inconsistent_winding": 0,
+   "inverted_shells": 0,
+   "degenerate_faces": 0,
+   "uv_u_out_of_range": 0,
+   "max_bone_influences": 2,
+   "unnormalized_weights": 0,
+   "morph_targets": [
+    "current_sway_left",
+    "current_sway_right",
+    "wave_surge",
+    "low_tide_flattened",
+    "wilted"
+   ],
+   "glb": {
+    "size_mb": 1.1,
+    "animations": [
+     "current_sway_loop"
+    ],
+    "joints": 41,
+    "morphs": 5
+   }
+  },
+  "textures": {
+   "halophila_ovalis_leaf_normal_gl.png": [
+    2048,
+    2048,
+    true
+   ],
+   "halophila_ovalis_rhizome_root_atlas_metallic.png": [
+    2048,
+    2048,
+    true
+   ],
+   "halophila_ovalis_rhizome_root_atlas_roughness.png": [
+    2048,
+    2048,
+    true
+   ],
+   "halophila_ovalis_rhizome_root_atlas_ao.png": [
+    2048,
+    2048,
+    true
+   ],
+   "halophila_ovalis_rhizome_root_atlas_ORM.png": [
+    2048,
+    2048,
+    true
+   ],
+   "halophila_ovalis_leaf_ao.png": [
+    2048,
+    2048,
+    true
+   ],
+   "halophila_ovalis_leaf_roughness.png": [
+    2048,
+    2048,
+    true
+   ],
+   "halophila_ovalis_leaf_albedo.png": [
+    2048,
+    2048,
+    true
+   ],
+   "halophila_ovalis_leaf_metallic.png": [
+    2048,
+    2048,
+    true
+   ],
+   "halophila_ovalis_rhizome_root_atlas_displacement.png": [
+    2048,
+    2048,
+    true
+   ],
+   "halophila_ovalis_rhizome_root_atlas_normal_gl.png": [
+    2048,
+    2048,
+    true
+   ],
+   "halophila_ovalis_leaf_ORM.png": [
+    2048,
+    2048,
+    true
+   ],
+   "halophila_ovalis_leaf_displacement.png": [
+    2048,
+    2048,
+    true
+   ],
+   "halophila_ovalis_rhizome_root_atlas_albedo.png": [
+    2048,
+    2048,
+    true
+   ]
+  }
+ },
+ "syringodium_isoetifolium": {
+  "LOD0": {
+   "vertices": 37292,
+   "faces": 37692,
+   "tris_total": 74400,
+   "quads": 36708,
+   "tri_faces": 984,
+   "ngons": 0,
+   "shells": 46,
+   "nonmanifold_edges": 0,
+   "inconsistent_winding": 0,
+   "inverted_shells": 0,
+   "degenerate_faces": 0,
+   "uv_u_out_of_range": 0,
+   "max_bone_influences": 2,
+   "unnormalized_weights": 0,
+   "morph_targets": [
+    "current_sway_left",
+    "current_sway_right",
+    "wave_surge",
+    "low_tide_flattened",
+    "wilted"
+   ],
+   "glb": {
+    "size_mb": 7.6,
+    "animations": [
+     "current_sway_loop"
+    ],
+    "joints": 41,
+    "morphs": 5
+   }
+  },
+  "LOD1": {
+   "vertices": 7210,
+   "faces": 7364,
+   "tris_total": 14236,
+   "quads": 6872,
+   "tri_faces": 492,
+   "ngons": 0,
+   "shells": 46,
+   "nonmanifold_edges": 0,
+   "inconsistent_winding": 0,
+   "inverted_shells": 0,
+   "degenerate_faces": 0,
+   "uv_u_out_of_range": 0,
+   "max_bone_influences": 2,
+   "unnormalized_weights": 0,
+   "morph_targets": [
+    "current_sway_left",
+    "current_sway_right",
+    "wave_surge",
+    "low_tide_flattened",
+    "wilted"
+   ],
+   "glb": {
+    "size_mb": 2.2,
+    "animations": [
+     "current_sway_loop"
+    ],
+    "joints": 41,
+    "morphs": 5
+   }
+  },
+  "LOD2": {
+   "vertices": 2561,
+   "faces": 2663,
+   "tris_total": 4938,
+   "quads": 2275,
+   "tri_faces": 388,
+   "ngons": 0,
+   "shells": 46,
+   "nonmanifold_edges": 0,
+   "inconsistent_winding": 0,
+   "inverted_shells": 0,
+   "degenerate_faces": 0,
+   "uv_u_out_of_range": 0,
+   "max_bone_influences": 2,
+   "unnormalized_weights": 0,
+   "morph_targets": [
+    "current_sway_left",
+    "current_sway_right",
+    "wave_surge",
+    "low_tide_flattened",
+    "wilted"
+   ],
+   "glb": {
+    "size_mb": 1.3,
+    "animations": [
+     "current_sway_loop"
+    ],
+    "joints": 41,
+    "morphs": 5
+   }
+  },
+  "LOD3": {
+   "vertices": 1066,
+   "faces": 1120,
+   "tris_total": 2044,
+   "quads": 924,
+   "tri_faces": 196,
+   "ngons": 0,
+   "shells": 22,
+   "nonmanifold_edges": 0,
+   "inconsistent_winding": 0,
+   "inverted_shells": 0,
+   "degenerate_faces": 0,
+   "uv_u_out_of_range": 0,
+   "max_bone_influences": 2,
+   "unnormalized_weights": 0,
+   "morph_targets": [
+    "current_sway_left",
+    "current_sway_right",
+    "wave_surge",
+    "low_tide_flattened",
+    "wilted"
+   ],
+   "glb": {
+    "size_mb": 1.0,
+    "animations": [
+     "current_sway_loop"
+    ],
+    "joints": 41,
+    "morphs": 5
+   }
+  },
+  "textures": {
+   "syringodium_isoetifolium_rhizome_root_atlas_roughness.png": [
+    2048,
+    2048,
+    true
+   ],
+   "syringodium_isoetifolium_rhizome_root_atlas_albedo.png": [
+    2048,
+    2048,
+    true
+   ],
+   "syringodium_isoetifolium_rhizome_root_atlas_ao.png": [
+    2048,
+    2048,
+    true
+   ],
+   "syringodium_isoetifolium_leaf_normal_gl.png": [
+    256,
+    4096,
+    true
+   ],
+   "syringodium_isoetifolium_leaf_roughness.png": [
+    256,
+    4096,
+    true
+   ],
+   "syringodium_isoetifolium_rhizome_root_atlas_metallic.png": [
+    2048,
+    2048,
+    true
+   ],
+   "syringodium_isoetifolium_rhizome_root_atlas_displacement.png": [
+    2048,
+    2048,
+    true
+   ],
+   "syringodium_isoetifolium_leaf_ao.png": [
+    256,
+    4096,
+    true
+   ],
+   "syringodium_isoetifolium_leaf_albedo.png": [
+    256,
+    4096,
+    true
+   ],
+   "syringodium_isoetifolium_rhizome_root_atlas_ORM.png": [
+    2048,
+    2048,
+    true
+   ],
+   "syringodium_isoetifolium_leaf_displacement.png": [
+    256,
+    4096,
+    true
+   ],
+   "syringodium_isoetifolium_leaf_ORM.png": [
+    256,
+    4096,
+    true
+   ],
+   "syringodium_isoetifolium_leaf_metallic.png": [
+    256,
+    4096,
+    true
+   ],
+   "syringodium_isoetifolium_rhizome_root_atlas_normal_gl.png": [
+    2048,
+    2048,
+    true
+   ]
+  }
+ },
+ "thalassia_hemprichii": {
+  "LOD0": {
+   "vertices": 112348,
+   "faces": 112626,
+   "tris_total": 224496,
+   "quads": 111870,
+   "tri_faces": 756,
+   "ngons": 0,
+   "shells": 50,
+   "nonmanifold_edges": 0,
+   "inconsistent_winding": 0,
+   "inverted_shells": 0,
+   "degenerate_faces": 0,
+   "uv_u_out_of_range": 0,
+   "max_bone_influences": 2,
+   "unnormalized_weights": 0,
+   "morph_targets": [
+    "current_sway_left",
+    "current_sway_right",
+    "wave_surge",
+    "low_tide_flattened",
+    "wilted"
+   ],
+   "glb": {
+    "size_mb": 24.1,
+    "animations": [
+     "current_sway_loop"
+    ],
+    "joints": 53,
+    "morphs": 5
+   }
+  },
+  "LOD1": {
+   "vertices": 21053,
+   "faces": 21152,
+   "tris_total": 41906,
+   "quads": 20754,
+   "tri_faces": 398,
+   "ngons": 0,
+   "shells": 50,
+   "nonmanifold_edges": 0,
+   "inconsistent_winding": 0,
+   "inverted_shells": 0,
+   "degenerate_faces": 0,
+   "uv_u_out_of_range": 0,
+   "max_bone_influences": 2,
+   "unnormalized_weights": 0,
+   "morph_targets": [
+    "current_sway_left",
+    "current_sway_right",
+    "wave_surge",
+    "low_tide_flattened",
+    "wilted"
+   ],
+   "glb": {
+    "size_mb": 5.5,
+    "animations": [
+     "current_sway_loop"
+    ],
+    "joints": 53,
+    "morphs": 5
+   }
+  },
+  "LOD2": {
+   "vertices": 5443,
+   "faces": 5514,
+   "tris_total": 10686,
+   "quads": 5172,
+   "tri_faces": 342,
+   "ngons": 0,
+   "shells": 50,
+   "nonmanifold_edges": 0,
+   "inconsistent_winding": 0,
+   "inverted_shells": 0,
+   "degenerate_faces": 0,
+   "uv_u_out_of_range": 0,
+   "max_bone_influences": 2,
+   "unnormalized_weights": 0,
+   "morph_targets": [
+    "current_sway_left",
+    "current_sway_right",
+    "wave_surge",
+    "low_tide_flattened",
+    "wilted"
+   ],
+   "glb": {
+    "size_mb": 2.4,
+    "animations": [
+     "current_sway_loop"
+    ],
+    "joints": 53,
+    "morphs": 5
+   }
+  },
+  "LOD3": {
+   "vertices": 1605,
+   "faces": 1631,
+   "tris_total": 3098,
+   "quads": 1467,
+   "tri_faces": 164,
+   "ngons": 0,
+   "shells": 28,
+   "nonmanifold_edges": 0,
+   "inconsistent_winding": 0,
+   "inverted_shells": 0,
+   "degenerate_faces": 0,
+   "uv_u_out_of_range": 0,
+   "max_bone_influences": 2,
+   "unnormalized_weights": 0,
+   "morph_targets": [
+    "current_sway_left",
+    "current_sway_right",
+    "wave_surge",
+    "low_tide_flattened",
+    "wilted"
+   ],
+   "glb": {
+    "size_mb": 1.7,
+    "animations": [
+     "current_sway_loop"
+    ],
+    "joints": 53,
+    "morphs": 5
+   }
+  },
+  "textures": {
+   "thalassia_hemprichii_rhizome_root_atlas_ORM.png": [
+    2048,
+    2048,
+    true
+   ],
+   "thalassia_hemprichii_leaf_normal_gl.png": [
+    1024,
+    4096,
+    true
+   ],
+   "thalassia_hemprichii_leaf_ORM.png": [
+    1024,
+    4096,
+    true
+   ],
+   "thalassia_hemprichii_rhizome_root_atlas_normal_gl.png": [
+    2048,
+    2048,
+    true
+   ],
+   "thalassia_hemprichii_leaf_metallic.png": [
+    1024,
+    4096,
+    true
+   ],
+   "thalassia_hemprichii_leaf_roughness.png": [
+    1024,
+    4096,
+    true
+   ],
+   "thalassia_hemprichii_leaf_displacement.png": [
+    1024,
+    4096,
+    true
+   ],
+   "thalassia_hemprichii_rhizome_root_atlas_ao.png": [
+    2048,
+    2048,
+    true
+   ],
+   "thalassia_hemprichii_leaf_albedo.png": [
+    1024,
+    4096,
+    true
+   ],
+   "thalassia_hemprichii_rhizome_root_atlas_roughness.png": [
+    2048,
+    2048,
+    true
+   ],
+   "thalassia_hemprichii_leaf_ao.png": [
+    1024,
+    4096,
+    true
+   ],
+   "thalassia_hemprichii_rhizome_root_atlas_displacement.png": [
+    2048,
+    2048,
+    true
+   ],
+   "thalassia_hemprichii_rhizome_root_atlas_metallic.png": [
+    2048,
+    2048,
+    true
+   ],
+   "thalassia_hemprichii_rhizome_root_atlas_albedo.png": [
+    2048,
+    2048,
+    true
+   ]
+  }
+ }
+}
