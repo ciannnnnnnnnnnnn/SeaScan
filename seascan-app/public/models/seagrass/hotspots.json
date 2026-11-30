@@ -1,0 +1,381 @@
+{
+  "_help": "Identification hotspots for the 3D viewer. position = [x, y, z] in model metres (Y up). To place one: run the app in development (npm run dev), open the viewer and click the model; the browser console prints the clicked position. Text from 3D/docs/species_reference.md.",
+  "enhalus_acoroides": [
+    {
+      "id": "tip",
+      "label": "Leaf tip",
+      "text": "Rounded / obtuse tip on a very long strap leaf (here 52-86 cm long, 15 mm wide).",
+      "position": [
+        -0.19193,
+        0.83854,
+        0.06501
+      ]
+    },
+    {
+      "id": "sheath",
+      "label": "Leaf base",
+      "text": "Leaves have inrolled margins and many fine parallel veins.",
+      "position": [
+        0.02938,
+        0.0108,
+        -0.00076
+      ]
+    },
+    {
+      "id": "rhizome",
+      "label": "Black fibres",
+      "text": "Thick rhizome densely covered in black fibrous strands: the key field mark of Enhalus.",
+      "position": [
+        0.05618,
+        0.01844,
+        -0.00469
+      ]
+    },
+    {
+      "id": "root",
+      "label": "Root",
+      "text": "Thick, cord-like roots.",
+      "position": [
+        0.07372,
+        -0.10273,
+        0.01734
+      ]
+    }
+  ],
+  "thalassia_hemprichii": [
+    {
+      "id": "tip",
+      "label": "Leaf tip",
+      "text": "Rounded, finely serrulate tip; leaves slightly sickle-curved.",
+      "position": [
+        -0.04397,
+        0.24507,
+        -0.03225
+      ]
+    },
+    {
+      "id": "sheath",
+      "label": "Leaf veins",
+      "text": "About 12 parallel veins with short red-brown tannin streaks.",
+      "position": [
+        0.01886,
+        0.01742,
+        -0.00053
+      ]
+    },
+    {
+      "id": "rhizome",
+      "label": "Rhizome scars",
+      "text": "Rhizome with closely spaced scars and short erect stems.",
+      "position": [
+        0.06535,
+        0.00316,
+        -0.00666
+      ]
+    },
+    {
+      "id": "root",
+      "label": "Root",
+      "text": "Roots grow from the rhizome nodes.",
+      "position": [
+        0.04431,
+        -0.07446,
+        0.01002
+      ]
+    }
+  ],
+  "cymodocea_rotundata": [
+    {
+      "id": "tip",
+      "label": "Leaf tip",
+      "text": "Smooth, rounded tip. Compare: C. serrulata has a toothed tip.",
+      "position": [
+        0.08381,
+        0.16079,
+        -0.02391
+      ]
+    },
+    {
+      "id": "sheath",
+      "label": "Sheath",
+      "text": "Narrow leaf sheath. Compare: C. serrulata has a broad, triangular (flaring) sheath.",
+      "position": [
+        0.10783,
+        0.03094,
+        -0.00664
+      ]
+    },
+    {
+      "id": "rhizome",
+      "label": "Rhizome",
+      "text": "Smooth pale rhizome with 1-3 roots per node.",
+      "position": [
+        0.06918,
+        0.00183,
+        -0.00716
+      ]
+    },
+    {
+      "id": "root",
+      "label": "Root",
+      "text": "Roots grow from the rhizome nodes.",
+      "position": [
+        0.04913,
+        -0.05237,
+        -0.01028
+      ]
+    }
+  ],
+  "cymodocea_serrulata": [
+    {
+      "id": "tip",
+      "label": "Leaf tip",
+      "text": "Serrated (toothed) tip. Compare: C. rotundata has a smooth, rounded tip.",
+      "position": [
+        0.09232,
+        0.17018,
+        -0.02711
+      ]
+    },
+    {
+      "id": "sheath",
+      "label": "Sheath",
+      "text": "Broad, triangular (flaring) sheath. Compare: C. rotundata has a narrow sheath.",
+      "position": [
+        0.0713,
+        0.03072,
+        -0.01009
+      ]
+    },
+    {
+      "id": "rhizome",
+      "label": "Rhizome",
+      "text": "Pale rhizome.",
+      "position": [
+        0.07411,
+        0.00229,
+        -0.00749
+      ]
+    },
+    {
+      "id": "root",
+      "label": "Root",
+      "text": "Roots grow from the rhizome nodes.",
+      "position": [
+        0.05548,
+        -0.06087,
+        -0.01092
+      ]
+    }
+  ],
+  "halodule_uninervis": [
+    {
+      "id": "tip",
+      "label": "Leaf tip",
+      "text": "Three-toothed (tridentate) tip with clear side teeth; leaf about 2.4 mm wide. Compare: H. pinifolia has a rounded tip.",
+      "position": [
+        0.09517,
+        0.14333,
+        -0.01451
+      ]
+    },
+    {
+      "id": "sheath",
+      "label": "Leaf base",
+      "text": "A single central vein runs the length of the leaf.",
+      "position": [
+        0.01436,
+        0.00675,
+        -0.00576
+      ]
+    },
+    {
+      "id": "rhizome",
+      "label": "Rhizome",
+      "text": "Thin rhizome with 1-4 fine roots per node.",
+      "position": [
+        0.05932,
+        0.0012,
+        -0.00632
+      ]
+    },
+    {
+      "id": "root",
+      "label": "Root",
+      "text": "Fine roots grow from the rhizome nodes.",
+      "position": [
+        0.03532,
+        -0.03931,
+        -0.01026
+      ]
+    }
+  ],
+  "halodule_pinifolia": [
+    {
+      "id": "tip",
+      "label": "Leaf tip",
+      "text": "Rounded, finely serrulate tip with no strong side teeth; the dark central vein splits near the tip. Compare: H. uninervis has a three-toothed tip.",
+      "position": [
+        0.0917,
+        0.12546,
+        -0.01759
+      ]
+    },
+    {
+      "id": "sheath",
+      "label": "Leaf width",
+      "text": "Very narrow leaf (about 0.9 mm) with a single dark central vein.",
+      "position": [
+        0.01328,
+        0.00559,
+        -0.00473
+      ]
+    },
+    {
+      "id": "rhizome",
+      "label": "Rhizome",
+      "text": "Very thin rhizome.",
+      "position": [
+        0.05438,
+        0.00089,
+        -0.0059
+      ]
+    },
+    {
+      "id": "root",
+      "label": "Root",
+      "text": "Fine roots grow from the rhizome nodes.",
+      "position": [
+        0.02941,
+        -0.03291,
+        -0.0087
+      ]
+    }
+  ],
+  "halophila_ovalis": [
+    {
+      "id": "tip",
+      "label": "Leaf blade",
+      "text": "Oval blade (here 23 x 11.5 mm) with a midrib, an intramarginal vein and about 14 pairs of cross veins. Compare: H. minor is smaller with fewer cross veins.",
+      "position": [
+        0.05198,
+        0.04798,
+        0.00014
+      ]
+    },
+    {
+      "id": "sheath",
+      "label": "Petiole",
+      "text": "Blades stand on a petiole (stalk) and come in pairs.",
+      "position": [
+        0.03193,
+        0.02611,
+        -0.01564
+      ]
+    },
+    {
+      "id": "rhizome",
+      "label": "Rhizome",
+      "text": "Thin creeping rhizome with 2 scale leaves per node.",
+      "position": [
+        0.04946,
+        0.00023,
+        -0.00525
+      ]
+    },
+    {
+      "id": "root",
+      "label": "Root",
+      "text": "One root per node.",
+      "position": [
+        0.01227,
+        -0.03907,
+        0.00468
+      ]
+    }
+  ],
+  "halophila_minor": [
+    {
+      "id": "tip",
+      "label": "Leaf blade",
+      "text": "Small oval blade (here 11 x 5.5 mm) with a midrib, an intramarginal vein and about 6 pairs of cross veins. Compare: H. ovalis is about twice as large with more cross veins.",
+      "position": [
+        0.04595,
+        0.02354,
+        -0.0015
+      ]
+    },
+    {
+      "id": "sheath",
+      "label": "Petiole",
+      "text": "Blades stand on a petiole (stalk) and come in pairs.",
+      "position": [
+        0.04377,
+        0.01481,
+        -0.00032
+      ]
+    },
+    {
+      "id": "rhizome",
+      "label": "Rhizome",
+      "text": "Thin creeping rhizome.",
+      "position": [
+        0.0371,
+        0.00014,
+        -0.00399
+      ]
+    },
+    {
+      "id": "root",
+      "label": "Root",
+      "text": "Roots grow from the rhizome nodes.",
+      "position": [
+        0.00838,
+        -0.02469,
+        0.00269
+      ]
+    }
+  ],
+  "syringodium_isoetifolium": [
+    {
+      "id": "tip",
+      "label": "Leaf tip",
+      "text": "Round (cylindrical) leaf, about 1.5 mm across, tapering to a point. Not flat like the other species.",
+      "position": [
+        0.09525,
+        0.23947,
+        0.04594
+      ]
+    },
+    {
+      "id": "sheath",
+      "label": "Leaf base",
+      "text": "Faint longitudinal lines along the round leaf.",
+      "position": [
+        0.02236,
+        0.00891,
+        -0.00636
+      ]
+    },
+    {
+      "id": "rhizome",
+      "label": "Rhizome",
+      "text": "Pale rhizome with 1-3 roots per node.",
+      "position": [
+        0.06918,
+        0.00183,
+        -0.00716
+      ]
+    },
+    {
+      "id": "root",
+      "label": "Root",
+      "text": "Roots grow from the rhizome nodes.",
+      "position": [
+        0.06111,
+        -0.05188,
+        -0.00953
+      ]
+    }
+  ]
+}

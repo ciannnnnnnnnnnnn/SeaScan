@@ -3,6 +3,11 @@
 //
 //   source (originals, kept):  ../3D/<species>/<species>_LOD{0..3}.glb
 //   output (used by the app):  public/models/seagrass/<species>/<species>_LOD{0..3}.glb
+//   sizes:                     public/models/seagrass/manifest.json (bytes per file,
+//                              used for the loading progress bar)
+//   still image:               ../3D/renders/<species>_hero.png
+//                           -> public/models/seagrass/<species>/<species>_still.webp
+//                              (fallback when WebGL is unavailable, library thumbnail)
 //
 // Geometry: Meshopt compression (EXT_meshopt_compression + quantization).
 // Textures: WebP, resized per LOD.
@@ -17,6 +22,7 @@ import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import sharp from 'sharp';
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 export const SOURCE_DIR = path.join(root, '..', '3D');
@@ -48,6 +54,28 @@ function optimize(src, dst, lod) {
   }
 }
 
+async function still(sp) {
+  const src = path.join(SOURCE_DIR, 'renders', `${sp}_hero.png`);
+  const dst = path.join(OUT_DIR, sp, `${sp}_still.webp`);
+  if (!fs.existsSync(src)) { console.warn(`no still image: ${src}`); return; }
+  await sharp(src).resize({ width: 720, withoutEnlargement: true }).webp({ quality: 78 }).toFile(dst);
+  console.log(`${sp}_still.webp`.padEnd(38), `${(fs.statSync(dst).size / 1e3).toFixed(0).padStart(9)} kB`);
+}
+
+export function writeManifest() {
+  // version: added to the model URLs by the viewer, so browsers fetch replaced models
+  // instead of week-old cached copies
+  const out = { version: Date.now().toString(36) };
+  for (const sp of SPECIES) {
+    const size = (f) => (fs.existsSync(f) ? fs.statSync(f).size : null);
+    out[sp] = {
+      lods: [0, 1, 2, 3].map((l) => size(path.join(OUT_DIR, sp, `${sp}_LOD${l}.glb`))),
+      still: size(path.join(OUT_DIR, sp, `${sp}_still.webp`)),
+    };
+  }
+  fs.writeFileSync(path.join(OUT_DIR, 'manifest.json'), `${JSON.stringify(out, null, 2)}\n`);
+}
+
 const isMain = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
 if (isMain) {
   const only = process.argv.slice(2);
@@ -64,5 +92,7 @@ if (isMain) {
       const b = fs.statSync(dst).size / 1e6;
       console.log(`${name.padEnd(38)} ${a.toFixed(2).padStart(6)} MB -> ${b.toFixed(2).padStart(6)} MB`);
     }
+    await still(sp);
   }
+  writeManifest();
 }

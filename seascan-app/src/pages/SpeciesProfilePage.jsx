@@ -3,8 +3,8 @@
 import React from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { ArrowLeft, Camera, Leaf, MapPin, Microscope, Sprout, Waves, BookMarked, Box } from 'lucide-react';
-import Seagrass3DViewer from '../components/Seagrass3DViewer';
-import { modelIdFor } from '../lib/seagrass3d';
+import SpeciesModel from '../components/seagrass3d/SpeciesModel';
+import { speciesKeyFor } from '../lib/seagrassModels';
 import { Reveal } from '../components/motion';
 import { useCatalog, TO_BE_ADDED } from '../hooks/useCatalog';
 import { Fact, ConservationGuide, ReviewNotice } from '../components/SpeciesFacts';
@@ -72,7 +72,7 @@ export default function SpeciesProfilePage() {
   }
 
   const stations = stationsForSpecies(sp.id);
-  const modelId = modelIdFor(sp.scientific_name);
+  const modelKey = speciesKeyFor(sp.scientific_name);
   const unpinned = stations.filter((s) => s.latitude === null);
 
   return (
@@ -115,9 +115,9 @@ export default function SpeciesProfilePage() {
       </section>
 
       <main className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
-        {modelId && (
+        {modelKey && (
           <Section icon={Box} title="3D model (life size)">
-            <Seagrass3DViewer modelId={modelId} scientificName={sp.scientific_name} />
+            <SpeciesModel speciesKey={modelKey} scientificName={sp.scientific_name} />
           </Section>
         )}
 

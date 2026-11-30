@@ -1,7 +1,8 @@
 // src/pages/DigitalLibraryPage.jsx
 import React, { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Search, X, BookOpen, MapPin, Info, ChevronRight, Sprout, AlertCircle } from 'lucide-react';
+import { Search, X, BookOpen, MapPin, Info, ChevronRight, Sprout, AlertCircle, Box } from 'lucide-react';
+import { speciesKeyFor, stillUrl } from '../lib/seagrassModels';
 import { Reveal } from '../components/motion';
 import { useCatalog } from '../hooks/useCatalog';
 
@@ -120,6 +121,7 @@ export default function DigitalLibraryPage() {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {filteredSpecies.map((sp, i) => {
               const stations = stationsForSpecies(sp.id);
+              const modelKey = speciesKeyFor(sp.scientific_name);
               return (
                 <Reveal key={sp.id} delay={(i % 3) * 60} className="h-full">
                   <Link
@@ -131,10 +133,19 @@ export default function DigitalLibraryPage() {
                         {sp.photo_url ? (
                           <img src={sp.photo_url} alt={sp.scientific_name} loading="lazy"
                             className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105" />
+                        ) : modelKey ? (
+                          // no photo yet: a still picture of the 3D model (an image, not a live 3D view)
+                          <img src={stillUrl(modelKey)} alt={`3D model of ${sp.scientific_name}`} loading="lazy"
+                            className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105" />
                         ) : (
                           <div className="w-full h-full flex flex-col items-center justify-center gap-2 bg-gradient-to-br from-slate-900 to-teal-950/40 text-teal-300/40">
                             <Sprout className="w-12 h-12" />
                             <span className="text-xs text-slate-600">Photo to be added</span>
+                          </div>
+                        )}
+                        {modelKey && (
+                          <div className="absolute top-3 right-3 bg-slate-950/80 border border-slate-700/80 rounded-lg px-2 py-1 text-[11px] font-semibold text-teal-300 flex items-center gap-1" title="Has a 3D model">
+                            <Box className="w-3 h-3" aria-hidden="true" /> 3D
                           </div>
                         )}
                         {sp.leaf_shape && (

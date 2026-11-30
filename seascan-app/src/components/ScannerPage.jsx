@@ -16,6 +16,7 @@ import {
   Waves,
   Compass,
   BookOpen,
+  Box,
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { useCatalog } from '../hooks/useCatalog';
@@ -28,6 +29,8 @@ import { Fact, ConservationGuide, ReviewNotice } from './SpeciesFacts';
 import { checkPhotoQuality } from './photoQuality';
 import { loadSeagrassModel, identifyPhoto, browserCanIdentify, serverAvailable, MODEL_VERSION } from './seagrassModel';
 import { logIdentification } from '../lib/backend';
+import ModelModal from './seagrass3d/ModelModal';
+import { speciesKeyFor } from '../lib/seagrassModels';
 import { saveScan } from '../lib/api';
 import { useModelSettings } from '../hooks/useModelSettings';
 import { Reveal, CountUp } from './motion';
@@ -105,6 +108,7 @@ export default function ScannerPage() {
   const scanIdRef = useRef(0);
   const [showSightingDrawer, setShowSightingDrawer] = useState(false);
   const [myRecords, setMyRecords] = useState([]);
+  const [show3D, setShow3D] = useState(false);
 
   const isRejected = scanResult ? !scanResult.isSeagrass : false;
   const topMatch = scanResult?.predictions[0];
@@ -113,6 +117,7 @@ export default function ScannerPage() {
   const matched = topMatch ? catalog.speciesByModelLabel(topMatch.name) : null;
   const matchedStations = matched ? catalog.stationsForSpecies(matched.id) : [];
   const plantBox = isConfident ? scanResult.plantBox : null;
+  const modelKey = isConfident && matched ? speciesKeyFor(matched.scientific_name) : null;
 
   // Start downloading the models as soon as the page opens - unless this
   // device cannot run them, in which case photos go to the SeaScan server.
@@ -672,6 +677,16 @@ export default function ScannerPage() {
                       Full profile in the Digital Library
                     </Link>
                   )}
+                  {modelKey && (
+                    <button
+                      type="button"
+                      onClick={() => setShow3D(true)}
+                      className="sm:w-auto px-5 py-3.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold text-sm transition-colors flex items-center justify-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-400"
+                    >
+                      <Box className="w-4 h-4" />
+                      View in 3D
+                    </button>
+                  )}
                 </div>
                 )}
               </div>
@@ -757,6 +772,10 @@ export default function ScannerPage() {
       )}
 
       {/* SIGHTING RECORD DRAWER */}
+      {show3D && modelKey && (
+        <ModelModal speciesKey={modelKey} scientificName={matched.scientific_name} onClose={() => setShow3D(false)} />
+      )}
+
       {showSightingDrawer && (
         <div
           className="backdrop-in fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm flex justify-end"

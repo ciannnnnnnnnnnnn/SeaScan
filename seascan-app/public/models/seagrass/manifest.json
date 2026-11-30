@@ -1,0 +1,84 @@
+{
+  "version": "mx2jxyju",
+  "enhalus_acoroides": {
+    "lods": [
+      4259204,
+      1210084,
+      449552,
+      198224
+    ],
+    "still": 8282
+  },
+  "thalassia_hemprichii": {
+    "lods": [
+      3341328,
+      1013748,
+      379776,
+      179864
+    ],
+    "still": 15260
+  },
+  "cymodocea_rotundata": {
+    "lods": [
+      2106828,
+      665736,
+      277300,
+      152316
+    ],
+    "still": 13688
+  },
+  "cymodocea_serrulata": {
+    "lods": [
+      3196908,
+      907368,
+      361140,
+      160480
+    ],
+    "still": 14618
+  },
+  "halodule_uninervis": {
+    "lods": [
+      1912812,
+      611112,
+      264388,
+      143256
+    ],
+    "still": 15076
+  },
+  "halodule_pinifolia": {
+    "lods": [
+      1540680,
+      520032,
+      221376,
+      138276
+    ],
+    "still": 14436
+  },
+  "halophila_ovalis": {
+    "lods": [
+      2014264,
+      709604,
+      305984,
+      158960
+    ],
+    "still": 17090
+  },
+  "halophila_minor": {
+    "lods": [
+      1313172,
+      465332,
+      234944,
+      145800
+    ],
+    "still": 14408
+  },
+  "syringodium_isoetifolium": {
+    "lods": [
+      1282332,
+      466368,
+      218844,
+      133956
+    ],
+    "still": 11672
+  }
+}
