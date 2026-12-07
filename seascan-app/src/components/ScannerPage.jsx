@@ -17,7 +17,11 @@ import {
   Compass,
   BookOpen,
   Box,
+  Crop,
+  Search,
 } from 'lucide-react';
+import PhotoCropper from './PhotoCropper';
+import { scanAdvice, closeLookAlike } from '../lib/scanAdvice';
 import { useAuth } from '../context/AuthContext';
 import { useCatalog } from '../hooks/useCatalog';
 import { fetchMySightings } from '../lib/api';
@@ -109,6 +113,7 @@ export default function ScannerPage() {
   const [showSightingDrawer, setShowSightingDrawer] = useState(false);
   const [myRecords, setMyRecords] = useState([]);
   const [show3D, setShow3D] = useState(false);
+  const [showCropper, setShowCropper] = useState(false);
 
   const isRejected = scanResult ? !scanResult.isSeagrass : false;
   const topMatch = scanResult?.predictions[0];
@@ -118,6 +123,11 @@ export default function ScannerPage() {
   const matchedStations = matched ? catalog.stationsForSpecies(matched.id) : [];
   const plantBox = isConfident ? scanResult.plantBox : null;
   const modelKey = isConfident && matched ? speciesKeyFor(matched.scientific_name) : null;
+  // Unsure result: the likely species, how to tell them apart, what to photograph.
+  const advice = scanResult && !isRejected && !isConfident ? scanAdvice(scanResult.predictions) : null;
+  // Confident result whose runner-up is a known look-alike that still scored high.
+  const lookAlike = isConfident ? closeLookAlike(scanResult.predictions) : null;
+  const profileSlug = (name) => catalog.speciesByModelLabel(name)?.slug;
 
   // Start downloading the models as soon as the page opens - unless this
   // device cannot run them, in which case photos go to the SeaScan server.
@@ -428,6 +438,15 @@ export default function ScannerPage() {
                       </button>
                     )}
                     <button
+                      type="button"
+                      onClick={() => setShowCropper(true)}
+                      disabled={isScanning}
+                      className="flex-1 bg-slate-800 hover:bg-slate-700 disabled:opacity-50 text-slate-200 text-xs font-semibold py-2.5 px-3 rounded-xl transition-colors border border-slate-700 flex items-center justify-center gap-2"
+                    >
+                      <Crop className="w-3.5 h-3.5" />
+                      Crop
+                    </button>
+                    <button
                       onClick={clearImage}
                       className="px-4 py-2.5 text-xs text-rose-300 hover:bg-rose-950/40 font-semibold rounded-xl transition-colors border border-rose-900/50"
                     >
@@ -498,21 +517,81 @@ export default function ScannerPage() {
                 )}
 
                 {/* Below the threshold the model is guessing - ask for a retake */}
-                {!isRejected && !isConfident && (
-                  <div className="rounded-2xl border-2 border-amber-500/50 bg-amber-500/10 p-6" role="alert">
-                    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-amber-500/15 text-amber-300 border border-amber-500/25">
-                      <AlertCircle className="w-3.5 h-3.5" />
-                      Not sure - please retake
-                    </span>
-                    <p className="mt-3 text-sm text-slate-200 leading-relaxed">
-                      Best guess: <span className="italic font-semibold text-white">{topMatch.name}</span>,{' '}
-                      confidence <span className="font-bold tabular-nums text-amber-200">{topMatch.pct.toFixed(1)}%</span>{' '}
-                      (below the {Math.round(scanResult.threshold)}% needed for an identification).
-                    </p>
-                    <p className="mt-2 text-sm text-slate-300 leading-relaxed">
-                      Retake the photo in better lighting (daylight, no glare), closer to the leaves and in focus,
-                      or consult a marine science expert.
-                    </p>
+                {advice && (
+                  <div className="rounded-2xl border-2 border-amber-500/50 bg-amber-500/10 p-6 space-y-5" role="alert">
+                    <div>
+                      <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-amber-500/15 text-amber-300 border border-amber-500/25">
+                        <AlertCircle className="w-3.5 h-3.5" />
+                        Not sure - please retake
+                      </span>
+                      <p className="mt-3 text-sm text-slate-200 leading-relaxed">
+                        The confidence is <span className="font-bold tabular-nums text-amber-200">{topMatch.pct.toFixed(1)}%</span>,
+                        below the {Math.round(scanResult.threshold)}% needed for an identification.{' '}
+                        {advice.candidates.length > 1 ? 'The most likely species are:' : 'The most likely species is:'}
+                      </p>
+                    </div>
+
+                    {/* The likely species, each with the feature to look for */}
+                    <ul className="space-y-2">
+                      {advice.candidates.map((c) => (
+                        <li key={c.name} className="p-3 rounded-xl bg-slate-950/50 border border-slate-800">
+                          <div className="flex items-baseline justify-between gap-3">
+                            <span className="italic font-semibold text-white">{c.name}</span>
+                            <span className="text-xs font-bold tabular-nums text-amber-200">{c.pct.toFixed(1)}%</span>
+                          </div>
+                          {c.lookFor && <p className="mt-1 text-xs text-slate-400 leading-relaxed">Look for: {c.lookFor}</p>}
+                          {profileSlug(c.name) && (
+                            <Link to={`/library/${profileSlug(c.name)}`}
+                              className="mt-1 inline-block text-xs text-teal-300 hover:text-teal-200 underline underline-offset-2">
+                              Open its profile
+                            </Link>
+                          )}
+                        </li>
+                      ))}
+                    </ul>
+
+                    {/* The known look-alike pairs: how a person tells them apart */}
+                    {advice.pair && (
+                      <div className="p-4 rounded-xl bg-teal-500/5 border border-teal-500/30">
+                        <h4 className="text-xs font-bold text-teal-300 flex items-center gap-1.5">
+                          <Search className="w-3.5 h-3.5" />
+                          How to tell them apart: check {advice.pair.feature}
+                        </h4>
+                        <p className="mt-1.5 text-sm text-slate-200 leading-relaxed">{advice.pair.tip}</p>
+                      </div>
+                    )}
+
+                    {/* What to photograph for the retake */}
+                    <div>
+                      <h4 className="text-xs font-bold text-white">For a better photo</h4>
+                      <ul className="mt-1.5 space-y-1 text-sm text-slate-300 list-disc pl-5">
+                        {advice.retakeTips.map((t) => <li key={t}>{t}</li>)}
+                        <li>Use daylight, avoid glare on the water, and keep the leaves in focus.</li>
+                        <li>Crop the photo to the leaves, so sand and water are left out.</li>
+                      </ul>
+                      <p className="mt-2 text-xs text-slate-400 leading-relaxed">
+                        Retake the photo in better lighting or consult a marine science expert. Please photograph the
+                        plant where it grows; do not pull it up.
+                      </p>
+                    </div>
+
+                    <div className="flex flex-wrap gap-2">
+                      <button type="button" onClick={() => setShowCropper(true)}
+                        className="px-4 py-2.5 rounded-xl bg-teal-500 hover:bg-teal-400 text-slate-950 text-sm font-bold flex items-center gap-2 transition-colors">
+                        <Crop className="w-4 h-4" /> Crop to the leaves
+                      </button>
+                      {canUseCamera ? (
+                        <button type="button" onClick={() => setShowCamera(true)}
+                          className="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-sm font-semibold flex items-center gap-2 transition-colors">
+                          <Camera className="w-4 h-4" /> Retake the photo
+                        </button>
+                      ) : (
+                        <label className="cursor-pointer px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-sm font-semibold flex items-center gap-2 transition-colors">
+                          <Upload className="w-4 h-4" /> Choose another photo
+                          <input type="file" accept={ACCEPT_ATTR} className="hidden" onChange={handleImageUpload} />
+                        </label>
+                      )}
+                    </div>
                   </div>
                 )}
 
@@ -560,8 +639,20 @@ export default function ScannerPage() {
                 </div>
                 )}
 
-                {/* Alternatives */}
-                {alternates.length > 0 && (
+                {/* Confident, but the runner-up is a known look-alike: say how to check */}
+                {lookAlike && (
+                  <div className="p-4 rounded-xl bg-slate-950/60 border border-slate-700">
+                    <h4 className="text-xs font-bold text-white flex items-center gap-1.5">
+                      <Search className="w-3.5 h-3.5 text-teal-400" />
+                      Look-alike check: <span className="italic font-semibold">{lookAlike.other.name}</span>{' '}
+                      <span className="text-slate-400 font-normal tabular-nums">({lookAlike.other.pct.toFixed(1)}%)</span>
+                    </h4>
+                    <p className="mt-1.5 text-xs text-slate-300 leading-relaxed">{lookAlike.tip}</p>
+                  </div>
+                )}
+
+                {/* Alternatives (an unsure result lists them in the advice above) */}
+                {isConfident && alternates.length > 0 && (
                 <div>
                   <h4 className="text-[11px] font-bold text-slate-500 uppercase tracking-widest mb-3">
                     Alternative predictions
@@ -768,6 +859,14 @@ export default function ScannerPage() {
         <CameraCapture
           onClose={() => setShowCamera(false)}
           onCapture={(file) => { setShowCamera(false); selectFiles([file]); }}
+        />
+      )}
+
+      {showCropper && selectedImage && (
+        <PhotoCropper
+          src={selectedImage}
+          onCancel={() => setShowCropper(false)}
+          onCrop={(file) => { setShowCropper(false); selectFiles([file]); }}
         />
       )}
 

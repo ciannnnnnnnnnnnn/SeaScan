@@ -2,10 +2,35 @@
 // Live camera (phone rear camera or desktop webcam) that hands back one JPEG.
 // Needs HTTPS or localhost; the browser asks the user for permission.
 import React, { useEffect, useRef, useState } from 'react';
-import { Camera, X, RefreshCw, AlertCircle, SwitchCamera } from 'lucide-react';
+import { Camera, X, RefreshCw, AlertCircle, SwitchCamera, CheckCircle2 } from 'lucide-react';
+import { QUALITY_SIDE, measureQuality, judgeQuality } from './photoQuality';
 
 export const cameraSupported = () =>
   typeof navigator !== 'undefined' && !!navigator.mediaDevices?.getUserMedia;
+
+// Live hints: the same brightness/sharpness check the Scanner runs after a photo
+// is taken, measured on the camera picture twice a second so the user can fix
+// the problem before taking the photo. Advice only - Capture always works.
+const HINT_INTERVAL_MS = 500;
+const HINTS = {
+  dark: { text: 'Too dark — find more light', tone: 'warn' },
+  bright: { text: 'Too bright — avoid glare on the water', tone: 'warn' },
+  blurry: { text: 'Hold still — tap the leaves to focus', tone: 'warn' },
+  good: { text: 'Looks good — get close to the leaves', tone: 'good' },
+};
+
+function hintFor(video, canvas) {
+  if (!video.videoWidth) return null;
+  const scale = Math.min(1, QUALITY_SIDE / Math.max(video.videoWidth, video.videoHeight));
+  const w = Math.max(3, Math.round(video.videoWidth * scale));
+  const h = Math.max(3, Math.round(video.videoHeight * scale));
+  canvas.width = w;
+  canvas.height = h;
+  const ctx = canvas.getContext('2d', { willReadFrequently: true });
+  ctx.drawImage(video, 0, 0, w, h);
+  const issue = judgeQuality(measureQuality(ctx.getImageData(0, 0, w, h)));
+  return issue.tooDark ? 'dark' : issue.tooBright ? 'bright' : issue.blurry ? 'blurry' : 'good';
+}
 
 export default function CameraCapture({ onCapture, onClose }) {
   const videoRef = useRef(null);
@@ -47,6 +72,21 @@ export default function CameraCapture({ onCapture, onClose }) {
     };
   }, [facing]);
 
+  // Live hint, shown only once two checks in a row agree (no flicker).
+  const [hint, setHint] = useState(null);
+  useEffect(() => {
+    if (!ready) { setHint(null); return undefined; }
+    const canvas = document.createElement('canvas');
+    let last = null;
+    const id = setInterval(() => {
+      let now = null;
+      try { now = hintFor(videoRef.current, canvas); } catch { now = null; }
+      if (now && now === last) setHint(now);
+      last = now;
+    }, HINT_INTERVAL_MS);
+    return () => clearInterval(id);
+  }, [ready]);
+
   // Esc closes, like the other dialogs.
   useEffect(() => {
     const onKey = (e) => { if (e.key === 'Escape') onClose(); };
@@ -81,6 +121,20 @@ export default function CameraCapture({ onCapture, onClose }) {
 
         <div className="relative bg-black aspect-[4/3]">
           <video ref={videoRef} playsInline muted className="w-full h-full object-contain" />
+          {ready && !error && (
+            <div className="absolute inset-x-0 top-3 flex justify-center pointer-events-none" aria-live="polite">
+              {hint && (
+                <span className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold shadow-lg backdrop-blur-sm ${
+                  HINTS[hint].tone === 'good'
+                    ? 'bg-emerald-500/85 text-slate-950'
+                    : 'bg-amber-400/90 text-slate-950'
+                }`}>
+                  {HINTS[hint].tone === 'good' ? <CheckCircle2 className="w-3.5 h-3.5" /> : <AlertCircle className="w-3.5 h-3.5" />}
+                  {HINTS[hint].text}
+                </span>
+              )}
+            </div>
+          )}
           {!ready && !error && (
             <div className="absolute inset-0 flex items-center justify-center text-slate-300 text-sm gap-2">
               <RefreshCw className="w-4 h-4 animate-spin" /> Starting camera…
