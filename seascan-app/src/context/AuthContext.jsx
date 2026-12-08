@@ -1,7 +1,7 @@
 // src/context/AuthContext.jsx
 import React, { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
-import { supabase } from '../supabaseClient';
+import { useLocation, useNavigate } from 'react-router-dom';
+import { supabase, authLink } from '../supabaseClient';
 import { fetchProfile, fetchMyPermissions } from '../lib/api';
 import { decodeJwt, isRemembered, setRemembered } from '../lib/cookieStorage';
 
@@ -26,6 +26,31 @@ export const USER_TYPES = [
 export const IDLE_MINUTES = 30;
 const ACTIVITY_KEY = 'seascan-last-activity';
 const STAFF_ROLES = ['admin', 'researcher'];
+
+// Password reset links work once. Opening one signs the user in only so they
+// can choose a new password; that sign-in is ended when the password is
+// changed, or when they leave or reload the reset page without changing it.
+// This flag (kept across tabs and reloads) marks a reset sign-in still open.
+export const RESET_PATH = '/reset-password';
+const RECOVERY_KEY = 'seascan-recovery-pending';
+const setRecoveryPending = (on) => {
+  try {
+    if (on) localStorage.setItem(RECOVERY_KEY, '1');
+    else localStorage.removeItem(RECOVERY_KEY);
+  } catch { /* storage blocked: the in-memory state still applies */ }
+};
+const recoveryPending = () => {
+  try { return localStorage.getItem(RECOVERY_KEY) === '1'; } catch { return false; }
+};
+
+/** Message for an email link that failed (expired, already used, invalid). */
+export function authLinkMessage(error) {
+  if (!error) return null;
+  if (/otp_expired|expired|invalid|access_denied/i.test(`${error.code} ${error.description}`)) {
+    return 'This email link has expired or was already used. Each link works only once. Request a new one with "Forgot password?".';
+  }
+  return error.description || 'This email link could not be used. Please request a new one.';
+}
 
 /**
  * Build the app's user from a Supabase session.
@@ -100,6 +125,13 @@ export const accountLabel = (user) => user?.displayName || 'My account';
 
 export function AuthProvider({ children }) {
   const navigate = useNavigate();
+  const { pathname } = useLocation();
+  // Effects below run once; this keeps them using the current navigate().
+  const navigateRef = useRef(navigate);
+  navigateRef.current = navigate;
+  // True only in the page load where a reset link was opened: the one moment
+  // the "set a new password" form may be used.
+  const [recovering, setRecovering] = useState(authLink.recovery);
   const [user, setUser] = useState(null);
   const [authLoading, setAuthLoading] = useState(true);
   const [authError, setAuthError] = useState(null);
@@ -123,6 +155,11 @@ export function AuthProvider({ children }) {
       // Supabase advises against awaiting other Supabase calls inside this
       // callback, so the profile is fetched on the next tick.
       if (event === 'SIGNED_OUT') { setUser(null); return; }
+      if (event === 'PASSWORD_RECOVERY') {
+        setRecoveryPending(true);
+        setRecovering(true);
+        navigateRef.current(RESET_PATH, { replace: true });
+      }
       setTimeout(async () => {
         const next = await buildUser(session);
         if (active) setUser(next);
@@ -133,6 +170,52 @@ export function AuthProvider({ children }) {
       active = false;
       subscription.unsubscribe();
     };
+  }, []);
+
+  // Email links, once per page load:
+  // - a reset link opens the "set a new password" page (wherever Supabase sent
+  //   the user, e.g. the home page if the reset address is not allowed yet);
+  // - a reset sign-in left open from an earlier visit is ended (link used up);
+  // - an expired or already used link explains itself in the login window.
+  useEffect(() => {
+    if (authLink.recovery) {
+      setRecoveryPending(true);
+      if (window.location.pathname !== RESET_PATH) navigateRef.current(RESET_PATH, { replace: true });
+    } else if (recoveryPending()) {
+      setRecoveryPending(false);
+      supabase.auth.signOut().catch(() => {});
+    }
+    const linkError = authLinkMessage(authLink.error);
+    if (linkError && window.location.pathname !== RESET_PATH) {
+      setAuthError(linkError);
+      setIsAuthModalOpen(true);
+    }
+    // Clear the link details from the address bar (Supabase leaves errors there).
+    if (authLink.error) window.history.replaceState(null, '', window.location.pathname);
+  }, []);
+
+  // Leaving the reset page without changing the password uses the link up.
+  const prevPath = useRef(pathname);
+  useEffect(() => {
+    const left = prevPath.current === RESET_PATH && pathname !== RESET_PATH;
+    prevPath.current = pathname;
+    if (left && recoveryPending()) {
+      setRecoveryPending(false);
+      setRecovering(false);
+      supabase.auth.signOut().catch(() => {});
+    }
+  }, [pathname]);
+
+  /** Set the new password from a reset link, then end the link's sign-in. */
+  const completePasswordReset = useCallback(async (password) => {
+    const { error } = await supabase.auth.updateUser({ password });
+    if (error) throw new Error(friendlyAuthError(error));
+    setRecoveryPending(false);
+    setRecovering(false);
+    // Global: also signs out any other device that was logged in, as the old
+    // password may have been known to someone else.
+    await supabase.auth.signOut({ scope: 'global' }).catch(() => supabase.auth.signOut());
+    setUser(null);
   }, []);
 
   const openAuthModal = useCallback(() => {
@@ -187,6 +270,15 @@ export function AuthProvider({ children }) {
       throw error;
     }
 
+    // One account per email. When email confirmation is on, Supabase answers a
+    // sign-up with an already registered email with a stand-in user that has no
+    // identities (and sends no email) instead of an error; say so plainly.
+    if (data.user && Array.isArray(data.user.identities) && data.user.identities.length === 0) {
+      const taken = new Error('User already registered');
+      setAuthError(friendlyAuthError(taken));
+      throw taken;
+    }
+
     if (data.session) {
       const signedIn = await buildUser(data.session);
       setUser(signedIn);
@@ -202,7 +294,8 @@ export function AuthProvider({ children }) {
     setAuthError(null);
     setAuthNotice(null);
     const { error } = await supabase.auth.resetPasswordForEmail(email, {
-      redirectTo: window.location.origin,
+      // Must be allowed in Supabase: Authentication > URL Configuration > Redirect URLs.
+      redirectTo: `${window.location.origin}${RESET_PATH}`,
     });
     if (error) {
       setAuthError(friendlyAuthError(error));
@@ -277,6 +370,8 @@ export function AuthProvider({ children }) {
     login,
     register,
     resetPassword,
+    recovering,
+    completePasswordReset,
     logout,
     can,
     refreshUser,

@@ -21,6 +21,7 @@ import AdminDashboard from './components/AdminDashboard';
 import ResearcherPanel from './components/ResearcherPanel';
 import ScannerPage from './components/ScannerPage';
 import AccountPage from './pages/AccountPage';
+import ResetPasswordPage from './pages/ResetPasswordPage';
 
 const ALL_ROLES = ['community', 'researcher', 'admin'];
 
@@ -75,6 +76,8 @@ function AppShell() {
           <Route path="/about" element={<AboutPage />} />
           <Route path="/about-model" element={<AboutModelPage />} />
           <Route path="/help" element={<HelpPage />} />
+          {/* Where password reset email links land; works once per link. */}
+          <Route path="/reset-password" element={<ResetPasswordPage />} />
           {/* Every signed-in user, whatever their role. */}
           <Route
             path="/account"
