@@ -3,8 +3,10 @@
 // by SeagrassViewer.jsx, so pages without a viewer never download three.js.
 //
 // Progressive detail: LOD2 (preview) shows first, LOD1 (standard) loads next,
-// LOD0 (HD) only on the "HD detail" button or, on desktops, when the user zooms
-// in close. Phones / low-memory / data-saver devices never load HD on their own.
+// and LOD0 (HD) follows automatically on computers. Phones / low-memory /
+// data-saver devices keep the standard model to save data and memory.
+// The gentle "current sway" plays on its own in a loop (not for users who ask
+// for reduced motion).
 import React, { Fragment, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Canvas, createPortal, useFrame, useThree } from '@react-three/fiber';
 import { Html, OrbitControls } from '@react-three/drei';
@@ -12,26 +14,15 @@ import {
   AnimationMixer, CanvasTexture, Color, FogExp2, LoopRepeat, PMREMGenerator, Spherical, Vector3,
 } from 'three';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
-import {
-  Play, Pause, RotateCcw, Grid3x3, Tag, Maximize2, Minimize2, Sparkles, SlidersHorizontal, RefreshCw,
-} from 'lucide-react';
+import { RotateCcw, Tag, Maximize2, Minimize2, RefreshCw } from 'lucide-react';
 import { canAutoLoadHD, modelUrl } from '../../lib/seagrassModels';
 import { disposeObject, loadGLB, loadHotspots, loadManifest } from './modelLoader';
 
 const WATER = '#0b3a46';
 const SAND = '#b8a682';
 const HEIGHT = 'clamp(340px, 62vh, 560px)';
-const MORPHS = [
-  ['current_sway_left', 'Current (left)'],
-  ['current_sway_right', 'Current (right)'],
-  ['wave_surge', 'Wave surge'],
-  ['low_tide_flattened', 'Low tide (flattened)'],
-  ['wilted', 'Wilted'],
-];
-const NO_MORPHS = Object.fromEntries(MORPHS.map(([k]) => [k, 0]));
 const LOD_LABEL = { 2: 'preview', 1: 'standard', 0: 'HD' };
 const CLIP = 'current_sway_loop';
-const mb = (b) => `${(b / 1e6).toFixed(1)} MB`;
 const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
 
 // ---------------------------------------------------------------------------- loading
@@ -265,20 +256,17 @@ function Hotspots({ gltf, hotspots, active, setActive }) {
   ));
 }
 
-/** The plant, its animation, poses, framing, camera helpers and camera sync. */
+/** The plant, its animation, framing and camera helpers. */
 function Plant({
-  model, frame, playing, morphs, wireframe, hotspots, showHotspots, active, setActive,
-  timeRef, apiRef, sync, onZoomIn, speciesKey, visible,
+  model, frame, playing, hotspots, showHotspots, active, setActive,
+  timeRef, apiRef, speciesKey, visible,
 }) {
   const { camera, invalidate } = useThree();
   const controls = useThree((s) => s.controls);
   const { gltf } = model;
   const homeDist = useRef(1);
   const tween = useRef(null);
-  const applyingSync = useRef(false);
   const lastClick = useRef(0);
-  const zoomIn = useRef(onZoomIn);
-  useEffect(() => { zoomIn.current = onZoomIn; }, [onZoomIn]);
 
   // --- sway animation (time is kept across LOD swaps)
   const mixer = useMemo(() => new AnimationMixer(gltf.scene), [gltf]);
@@ -292,24 +280,6 @@ function Plant({
     return () => { mixer.stopAllAction(); mixer.uncacheRoot(gltf.scene); };
   }, [gltf, mixer, timeRef, invalidate]);
 
-  // --- poses (morph targets) and wireframe
-  useEffect(() => {
-    gltf.scene.traverse((o) => {
-      if (!o.morphTargetDictionary || !o.morphTargetInfluences) return;
-      for (const [name, v] of Object.entries(morphs)) {
-        const i = o.morphTargetDictionary[name];
-        if (i !== undefined) o.morphTargetInfluences[i] = v;
-      }
-    });
-    invalidate();
-  }, [gltf, morphs, invalidate]);
-  useEffect(() => {
-    gltf.scene.traverse((o) => {
-      if (!o.isMesh) return;
-      for (const m of Array.isArray(o.material) ? o.material : [o.material]) m.wireframe = wireframe;
-    });
-    invalidate();
-  }, [gltf, wireframe, invalidate]);
   useEffect(() => { if (visible) invalidate(); }, [visible, invalidate]);
 
   // --- camera
@@ -332,11 +302,6 @@ function Plant({
     invalidate();
   }, [camera, controls, frame, invalidate]);
   useEffect(() => { reset(); }, [reset]);
-
-  const viewState = useCallback(() => {
-    const s = new Spherical().setFromVector3(camera.position.clone().sub(controls.target));
-    return { theta: s.theta, phi: s.phi, zoom: s.radius / homeDist.current };
-  }, [camera, controls]);
 
   const focusOn = useCallback((p) => {
     if (!controls) return;
@@ -376,30 +341,6 @@ function Plant({
     return () => { apiRef.current = null; };
   }, [apiRef, camera, controls, invalidate, reset]);
 
-  // zoom-in detection (auto HD) and camera sync
-  useEffect(() => {
-    if (!controls) return undefined;
-    const listener = (v) => {
-      applyingSync.current = true;
-      tween.current = null;
-      const s = new Spherical(v.zoom * homeDist.current, v.phi, v.theta);
-      camera.position.copy(controls.target).add(new Vector3().setFromSpherical(s));
-      controls.update();
-      applyingSync.current = false;
-      invalidate();
-    };
-    const onChange = () => {
-      if (camera.position.distanceTo(controls.target) < homeDist.current * 0.35) zoomIn.current?.();
-      if (sync && !applyingSync.current) sync.publish(listener, viewState());
-    };
-    controls.addEventListener('change', onChange);
-    const unsubscribe = sync ? sync.subscribe(listener) : null;
-    return () => {
-      controls.removeEventListener('change', onChange);
-      unsubscribe?.();
-    };
-  }, [camera, controls, sync, viewState, invalidate]);
-
   useFrame((_, dt) => {
     if (playing) {
       mixer.update(Math.min(dt, 0.1));
@@ -431,11 +372,10 @@ function Plant({
     setActive(null);
     if (import.meta.env.DEV) {
       const p = e.point.toArray().map((v) => Math.round(v * 1e5) / 1e5);
-      const posed = playing || Object.values(morphs).some((v) => v > 0);
       console.info(
         `[SeaScan 3D] ${speciesKey}: clicked at ${JSON.stringify(p)}`
         + ' (paste as "position" in public/models/seagrass/hotspots.json)'
-        + (posed ? '. Pause the sway and reset the poses first for the exact rest position.' : ''),
+        + (playing ? '. The plant is swaying; for the exact rest position turn on "reduce motion" in your system settings and reload.' : ''),
       );
     }
   };
@@ -443,54 +383,46 @@ function Plant({
   return (
     <>
       <primitive object={gltf.scene} onClick={onClick} />
-      {showHotspots && !Object.values(morphs).some((v) => v > 0) && <Hotspots gltf={gltf} hotspots={hotspots} active={active} setActive={setActive} />}
+      {showHotspots && <Hotspots gltf={gltf} hotspots={hotspots} active={active} setActive={setActive} />}
     </>
   );
 }
 
 // ---------------------------------------------------------------------------- UI
-function PanelButton({ icon: Icon, label, onClick, pressed, expanded, disabled, compact, spin }) {
+function PanelButton({ icon: Icon, label, onClick, pressed }) {
   return (
     <button
       type="button"
       onClick={onClick}
-      disabled={disabled}
       aria-pressed={pressed}
-      aria-expanded={expanded}
-      aria-label={compact ? label : undefined}
       title={label}
-      className={`px-3 py-2 rounded-xl text-xs font-semibold flex items-center gap-1.5 border transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-400 disabled:opacity-50 disabled:cursor-not-allowed ${
+      className={`px-3 py-2 rounded-xl text-xs font-semibold flex items-center gap-1.5 border transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-400 ${
         pressed ? 'bg-teal-500/15 border-teal-500/40 text-teal-300' : 'bg-slate-800 hover:bg-slate-700 border-transparent text-slate-200'
       }`}
     >
-      <Icon className={`w-3.5 h-3.5 shrink-0 ${spin ? 'animate-spin' : ''}`} aria-hidden="true" />
-      {!compact && <span>{label}</span>}
+      <Icon className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+      <span>{label}</span>
     </button>
   );
 }
 
-export default function ViewerApp({ speciesKey, name, visible, onFatal, sync = null, compact = false }) {
+export default function ViewerApp({ speciesKey, name, visible, onFatal }) {
   const rootRef = useRef(null);
   const apiRef = useRef(null);
   const timeRef = useRef(0);
-  const reduceMotion = useMemo(() => !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches, []);
-  const autoHD = useMemo(() => canAutoLoadHD(), []);
-  const [playing, setPlaying] = useState(!reduceMotion);
-  const [morphs, setMorphs] = useState(NO_MORPHS);
-  const [wireframe, setWireframe] = useState(false);
+  // The sway plays on its own, except for users who ask for reduced motion.
+  const playing = useMemo(() => !window.matchMedia?.('(prefers-reduced-motion: reduce)').matches, []);
+  // HD follows the standard model automatically, except on phones / data saver.
+  const wantHD = useMemo(() => canAutoLoadHD(), []);
   const [showHotspots, setShowHotspots] = useState(true);
   const [active, setActive] = useState(null);
-  const [showPoses, setShowPoses] = useState(false);
-  const [wantHD, setWantHD] = useState(false);
   const [fullscreen, setFullscreen] = useState(false);
   const [hotspots, setHotspots] = useState([]);
-  const [manifest, setManifest] = useState(null);
   const { current, frame, progress, note } = useModels(speciesKey, wantHD, onFatal);
 
   useEffect(() => {
     let on = true;
     loadHotspots().then((all) => { if (on) setHotspots(Array.isArray(all?.[speciesKey]) ? all[speciesKey] : []); });
-    loadManifest().then((m) => { if (on) setManifest(m); });
     return () => { on = false; };
   }, [speciesKey]);
 
@@ -504,8 +436,6 @@ export default function ViewerApp({ speciesKey, name, visible, onFatal, sync = n
     if (document.fullscreenElement) document.exitFullscreen?.();
     else rootRef.current?.requestFullscreen?.().catch(() => {});
   };
-
-  const onZoomIn = useCallback(() => { if (autoHD) setWantHD(true); }, [autoHD]);
 
   const onKeyDown = (e) => {
     const api = apiRef.current;
@@ -529,11 +459,8 @@ export default function ViewerApp({ speciesKey, name, visible, onFatal, sync = n
     if (fn) { e.preventDefault(); fn(); }
   };
 
-  const hdBytes = manifest?.[speciesKey]?.lods?.[0];
-  const hdLoading = progress?.lod === 0;
   const pct = progress && progress.total ? Math.round((100 * progress.loaded) / progress.total) : null;
   const frameloop = !visible ? 'never' : playing ? 'always' : 'demand';
-  const posed = Object.values(morphs).some((v) => v > 0);
 
   return (
     <div ref={rootRef} className={fullscreen ? 'h-full flex flex-col bg-slate-950 p-3 gap-3' : 'space-y-3'}>
@@ -574,16 +501,12 @@ export default function ViewerApp({ speciesKey, name, visible, onFatal, sync = n
                   model={current}
                   frame={frame}
                   playing={playing}
-                  morphs={morphs}
-                  wireframe={wireframe}
                   hotspots={hotspots}
                   showHotspots={showHotspots}
                   active={active}
                   setActive={setActive}
                   timeRef={timeRef}
                   apiRef={apiRef}
-                  sync={sync}
-                  onZoomIn={onZoomIn}
                   speciesKey={speciesKey}
                   visible={visible}
                 />
@@ -620,63 +543,20 @@ export default function ViewerApp({ speciesKey, name, visible, onFatal, sync = n
       </div>
 
       <div className="flex flex-wrap items-center gap-2" aria-label="3D viewer controls" role="toolbar">
-        <PanelButton icon={playing ? Pause : Play} label={playing ? 'Pause sway' : 'Play sway'} onClick={() => setPlaying((p) => !p)} compact={compact} />
-        <PanelButton icon={SlidersHorizontal} label="Poses" expanded={showPoses} pressed={posed} onClick={() => setShowPoses((s) => !s)} compact={compact} />
-        <PanelButton icon={Grid3x3} label="Wireframe" pressed={wireframe} onClick={() => setWireframe((w) => !w)} compact={compact} />
         {hotspots.length > 0 && (
-          <PanelButton icon={Tag} label="ID labels" pressed={showHotspots} onClick={() => setShowHotspots((s) => !s)} compact={compact} />
+          <PanelButton icon={Tag} label="ID labels" pressed={showHotspots} onClick={() => setShowHotspots((s) => !s)} />
         )}
-        <PanelButton icon={RotateCcw} label="Reset view" onClick={() => apiRef.current?.reset()} compact={compact} />
-        <PanelButton
-          icon={hdLoading ? RefreshCw : Sparkles}
-          spin={hdLoading}
-          label={current?.lod === 0 ? 'HD detail on' : hdLoading ? 'Loading HD…' : `HD detail${hdBytes ? ` (${mb(hdBytes)})` : ''}`}
-          pressed={current?.lod === 0}
-          disabled={current?.lod === 0 || wantHD}
-          onClick={() => setWantHD(true)}
-          compact={compact}
-        />
+        <PanelButton icon={RotateCcw} label="Reset view" onClick={() => apiRef.current?.reset()} />
         {canFullscreen && (
-          <PanelButton icon={fullscreen ? Minimize2 : Maximize2} label={fullscreen ? 'Exit full screen' : 'Full screen'} onClick={toggleFullscreen} compact={compact} />
+          <PanelButton icon={fullscreen ? Minimize2 : Maximize2} label={fullscreen ? 'Exit full screen' : 'Full screen'} onClick={toggleFullscreen} />
         )}
       </div>
 
-      {showPoses && (
-        <fieldset className="rounded-xl border border-slate-800 bg-slate-950/40 p-3 grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2">
-          <legend className="px-1 text-xs font-semibold text-slate-400">Poses (blend between 0 and 1)</legend>
-          {MORPHS.map(([key, label]) => (
-            <label key={key} className="flex items-center gap-3 text-xs text-slate-300">
-              <span className="w-36 shrink-0">{label}</span>
-              <input
-                type="range"
-                min={0}
-                max={1}
-                step={0.01}
-                value={morphs[key]}
-                onChange={(e) => setMorphs((m) => ({ ...m, [key]: Number(e.target.value) }))}
-                className="flex-1 accent-teal-400"
-                aria-label={`${label} pose amount`}
-              />
-              <span className="w-8 text-right tabular-nums text-slate-500">{morphs[key].toFixed(2)}</span>
-            </label>
-          ))}
-          <div className="sm:col-span-2">
-            <button type="button" onClick={() => setMorphs(NO_MORPHS)} disabled={!posed}
-              className="text-xs font-semibold text-teal-400 hover:text-teal-300 disabled:text-slate-600 focus-visible:outline-none focus-visible:underline">
-              Reset poses
-            </button>
-          </div>
-        </fieldset>
-      )}
-
-      {posed && showHotspots && hotspots.length > 0 && (
-        <p className="text-xs text-slate-500">ID labels are hidden while a pose is applied (they mark the plant at rest).</p>
-      )}
       {note && <p className="text-xs text-amber-300" role="status">{note}</p>}
-      {!compact && !fullscreen && (
+      {!fullscreen && (
         <p className="text-xs text-slate-500">
           Drag to rotate, pinch or scroll to zoom, right-drag or two fingers to pan. Double-click or double-tap a part to zoom to it.
-          Keyboard: arrow keys rotate, + and − zoom, R resets.{autoHD ? ' HD detail loads when you zoom in close.' : ''}
+          Keyboard: arrow keys rotate, + and − zoom, R resets.
         </p>
       )}
     </div>

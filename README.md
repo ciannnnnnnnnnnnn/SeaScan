@@ -33,5 +33,5 @@ They are in `seascan-app/public/models/seagrass/hotspots.json`: per species, a l
 `{ "id", "label", "text", "position": [x, y, z] }`, with the position in metres in the model's
 own coordinates. No code changes are needed: edit the file, commit it, and the next deploy
 serves it (the app always re-checks this file, so it is not stuck in browser caches). To find a position, run
-`npm run dev`, open the species, pause the sway, and click the model: the browser console
-prints the clicked position, ready to paste.
+`npm run dev`, turn on "reduce motion" in your system settings (so the plant stops swaying),
+open the species and click the model: the browser console prints the clicked position, ready to paste.

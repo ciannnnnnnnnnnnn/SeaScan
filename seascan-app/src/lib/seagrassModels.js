@@ -37,7 +37,7 @@ export function displayName(key) {
   return s.charAt(0).toUpperCase() + s.slice(1);
 }
 
-// Look-alike pairs for the Compare mode, with what to look at.
+// Look-alike pairs, with what to look at (a note above the 3D model).
 export const LOOKALIKES = {
   halodule_uninervis: { other: 'halodule_pinifolia', features: 'leaf width and tip teeth' },
   halodule_pinifolia: { other: 'halodule_uninervis', features: 'leaf width and tip teeth' },
@@ -52,9 +52,9 @@ export const stillUrl = (key) => `${MODEL_BASE}${key}/${key}_still.webp`;
 export const HOTSPOTS_URL = `${MODEL_BASE}hotspots.json`;
 
 /**
- * Whether the HD model (LOD0, 1.3-4.3 MB) may load on its own when the user
- * zooms in. Phones, low-memory devices and data-saver mode only get it from
- * the "HD detail" button.
+ * Whether the HD model (LOD0, 1.3-4.3 MB) loads automatically after the
+ * standard one. Phones, low-memory devices and data-saver mode keep the
+ * standard model, to save their data and memory.
  */
 export function canAutoLoadHD() {
   if (typeof navigator === 'undefined') return false;
@@ -64,19 +64,6 @@ export function canAutoLoadHD() {
   const coarse = typeof window !== 'undefined' && window.matchMedia?.('(pointer: coarse)').matches;
   const mobileUA = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent || '');
   return !(coarse || mobileUA);
-}
-
-/**
- * Links the cameras of two viewers (Compare mode). Each viewer subscribes a
- * listener and publishes its view (rotation + zoom relative to its own framing),
- * so the plants turn and zoom together even though they differ in size.
- */
-export function createCameraSync() {
-  const listeners = new Set();
-  return {
-    subscribe(fn) { listeners.add(fn); return () => listeners.delete(fn); },
-    publish(from, view) { for (const fn of listeners) if (fn !== from) fn(view); },
-  };
 }
 
 let webglOk = null;

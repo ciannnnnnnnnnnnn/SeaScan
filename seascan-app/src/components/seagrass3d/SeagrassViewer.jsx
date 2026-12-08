@@ -77,7 +77,7 @@ function Fallback({ speciesKey, name, reason, onRetry }) {
   );
 }
 
-export default function SeagrassViewer({ speciesKey, scientificName, sync = null, compact = false }) {
+export default function SeagrassViewer({ speciesKey, scientificName }) {
   const ref = useRef(null);
   const [near, setNear] = useState(false);       // start loading (once)
   const [visible, setVisible] = useState(false); // render frames only while on screen
@@ -130,8 +130,6 @@ export default function SeagrassViewer({ speciesKey, scientificName, sync = null
             name={name}
             visible={visible && tabVisible}
             onFatal={setFailure}
-            sync={sync}
-            compact={compact}
           />
         </Suspense>
       </Boundary>
